@@ -156,8 +156,8 @@ a{color:inherit}
    Enquanto um link estiver vazio, o botão abre o WhatsApp com a mensagem certa,
    para não se perder nenhuma venda no dia. */
 const DADOS = {
-  checkoutMentoria: '',   // PENDENTE: link de pagamento da mentoria (449 €)
-  checkoutBalneario: '',  // PENDENTE: link de pagamento do Balneário (19,90 €/mês)
+  checkoutMentoria: 'https://buy.stripe.com/28E9AT4NvbEK2DtgAS38402',   // Stripe, 449 € pagamento único
+  checkoutBalneario: 'https://buy.stripe.com/cNidR9eo59wC6TJbgy38403',  // Stripe, 19,90 €/mês até cancelar
   whatsapp: '351933345075'
 };
 const wa = t => 'https://wa.me/' + DADOS.whatsapp + '?text=' + encodeURIComponent(t);
