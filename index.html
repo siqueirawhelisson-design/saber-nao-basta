@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero.webp">
+<link rel="preload" as="image" href="assets/img/corrida.webp">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -23,7 +24,7 @@
 
 <header class="topo" id="topo">
   <div class="wrap">
-    <a class="topo__logo" href="/" aria-label="Whelisson Santos, início"><strong>Whelisson Santos</strong><span>Alta Performance</span></a>
+    <a class="topo__logo" href="/" aria-label="Whelisson Santos, início"><strong>Whelisson Santos</strong></a>
     <ul class="topo__nav">
       <li><a href="/quiz/">O teste</a></li>
       <li><a href="/balneario/">O Balneário</a></li>
@@ -35,21 +36,20 @@
 </header>
 
 <main id="conteudo">
-  <section class="hero">
+  <section class="hero hero--casa">
+    <!-- foto da meia-maratona em fundo: cinzenta, transparente e dissolvida para a esquerda e para baixo -->
+    <img class="hero__fundo" src="assets/img/corrida.webp" alt="" width="1333" height="2000" fetchpriority="high">
     <div class="wrap split">
       <div class="hero__texto">
-        <p class="eyebrow rv">Alta Performance · Ex-atleta profissional</p>
-        <h1 class="rv" style="--i:1">Alta performance para quem vive do próprio <em>resultado</em></h1>
-        <p class="lead rv" style="--i:2">Ajudo empresários e profissionais autónomos a ganhar confiança para agir e consistência para crescer, a partir de quem são.</p>
+        <p class="eyebrow eyebrow--neutro rv">Alta Performance · Mentalidade · Ex-atleta profissional</p>
+        <h1 class="rv" style="--i:1">Alta performance para quem vive do próprio resultado</h1>
+        <p class="lead rv" style="--i:2">Ajudo empresários e profissionais autónomos a desenvolver confiança para agir, consistência para crescer e uma mentalidade forte para sustentar resultados.</p>
         <div class="hero__ctas rv" style="--i:3">
-          <a class="btn" href="/quiz/">Quero descobrir o meu padrão <span class="seta" aria-hidden="true">→</span></a>
-          <a class="link" href="#balneario">Conhecer O Balneário ↓</a>
+          <a class="btn" href="/quiz/">Quero descobrir o meu padrão</a>
+          <a class="btn btn--linha" href="#metodo">Conhecer o método</a>
         </div>
-        <div class="factos rv" style="--i:4">
-          <div><strong>Andebol</strong><span>ex-atleta profissional</span></div>
-          <div><strong>Corredor</strong><span>meias-maratonas</span></div>
-          <div><strong>Portugal</strong><span>desde 2022</span></div>
-        </div>
+        <p class="hero__credenciais rv" style="--i:4">Ex-atleta profissional • Meio-maratonista • Mentor de mentalidade e performance</p>
+        <p class="hero__frase rv" style="--i:5">Tudo começa na identidade. O resultado é consequência.</p>
       </div>
       <div class="hero__figura rv" style="--i:2">
         <img src="assets/img/hero.webp" alt="Whelisson Santos, de braços cruzados" width="1023" height="1300" fetchpriority="high">
@@ -124,8 +124,8 @@
     <div class="wrap split split--inv">
       <div class="retratos">
         <figure class="retrato rv">
-          <img src="assets/img/corrida.webp" alt="Whelisson a correr em Famalicão, a fazer um coração com as mãos" width="1333" height="2000" loading="lazy">
-          <figcaption>Famalicão, 2025</figcaption>
+          <img src="assets/img/palco.webp" alt="Whelisson em palco, a falar para uma plateia" width="768" height="930" loading="lazy">
+          <figcaption>Em palco</figcaption>
         </figure>
         <figure class="retrato retrato--b rv" style="--i:1">
           <img src="assets/img/andebol.webp" alt="Whelisson num jogo de andebol, com a bola na mão" width="960" height="960" loading="lazy">
@@ -137,7 +137,6 @@
         <h2 class="rv">Uma força não precisa de ser eliminada, precisa de ser <em>governada</em></h2>
         <p class="rv">Sou o Whelisson, brasileiro, cristão, ex-atleta profissional de andebol e meio-maratonista, a viver em Portugal desde 2022. Comecei no andebol em Mato Grosso e, quando a minha família se mudou para uma zona rural a 60 km da cidade, pedi uma bola velha ao treinador e continuei a treinar sozinho numa quadra vazia.</p>
         <p class="rv">Na vida adulta, a minha maior força, ver oportunidades em tudo, virou o meu ponto fraco: começava, empolgava-me, via outra porta e mudava. Foi a perceber porque não conseguia permanecer que construí o método que hoje partilho com quem vive do próprio resultado.</p>
-        <p class="citacao rv">Tudo começa na identidade. O resultado é consequência.</p>
       </div>
     </div>
   </section>
