@@ -391,3 +391,50 @@ p + p{margin-top:16px}
 
 /* ---------- Portas: números maiores ---------- */
 .porta__n{font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.02em}
+
+/* ================= Experiência de scroll (10/12): um efeito próprio por secção ================= */
+/* barra de progresso da leitura, no topo */
+.progresso{position:fixed;top:0;left:0;right:0;z-index:60;height:3px;background:var(--roxo);transform:scaleX(var(--lido,0));transform-origin:left;pointer-events:none}
+/* hero: a foto de fundo desce mais devagar, o texto sobe e esbate ao sair */
+.hero__fundo{translate:0 calc(var(--s,0) * 140px);scale:calc(1 + var(--s,0) * .08)}
+.hero__texto{translate:0 calc(var(--s,0) * -70px);opacity:calc(1 - var(--s,0) * .9)}
+.hero__figura img{translate:0 calc(var(--s,0) * 50px)}
+/* faixa: inclina e acelera com a velocidade do scroll */
+.faixa__trilho span{display:inline-block;transform:skewX(var(--sk,0deg));transition:transform .25s ease-out}
+/* portas: entram da esquerda e o filete de baixo desenha-se */
+.porta{position:relative;border-bottom-color:transparent}
+.porta::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--tinta);opacity:.25;transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) calc(var(--i,0) * 120ms + .15s)}
+.porta.in::after{transform:scaleX(1)}
+.js .porta.rv{transform:translateX(-40px)}
+.js .porta.rv.in{transform:none}
+.porta__n{transition:color .5s}
+/* quem sou: cortina roxa que atravessa as fotos, e as duas fotos em velocidades diferentes */
+.retrato__img{position:relative;overflow:hidden;border-radius:8px}
+.retrato__img img{transition:scale 1.4s var(--ease) .2s}
+.retrato__img::after{content:"";position:absolute;inset:0;background:var(--roxo);transform-origin:right;transition:transform 1s var(--ease) calc(var(--i,0) * 150ms + .1s)}
+.js .retrato.rv:not(.in) .retrato__img::after{transform:scaleX(1)}
+.js .retrato.rv:not(.in) .retrato__img img{scale:1.18}
+.retrato.in .retrato__img::after,.no-js .retrato__img::after{transform:scaleX(0)}
+.js .retrato.rv{transform:none}
+.retrato--b{translate:0 calc(var(--px,0) * -60px)}
+/* método: o filete roxo desenha-se com o scroll e cada pilar acende quando a linha lá chega */
+.pilares{position:relative;border-top-color:var(--linha)}
+.pilares::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--roxo);transform:scaleX(var(--p,0));transform-origin:left}
+.pilar__n{color:rgba(142,8,144,.18);transition:color .6s var(--ease)}
+.pilares li.acesa .pilar__n{color:var(--roxo)}
+.pilares h3{transition:translate .6s var(--ease)}
+.pilares li.acesa h3{translate:6px 0}
+/* fecho: o bloco roxo abre de cartão para ecrã inteiro e o sublinhado desenha-se */
+.fecho--roxo{clip-path:inset(0 calc(var(--f,1) * 5%) round calc(var(--f,1) * 40px))}
+.fecho--roxo h2 em{text-decoration:none;background:linear-gradient(#fff,#fff) no-repeat 0 96%/0 3px;transition:background-size 1s var(--ease) .5s}
+.fecho--roxo h2.in em{background-size:100% 3px}
+.fecho__lista li{position:relative}
+@media (prefers-reduced-motion:reduce){
+  .hero__fundo,.hero__texto,.hero__figura img,.retrato--b{translate:none}
+  .hero__texto{opacity:1}
+  .fecho--roxo{clip-path:none}
+  .pilares::before{transform:none}.pilar__n{color:var(--roxo)}
+  .retrato__img::after{display:none}.retrato__img img{scale:1!important}
+  .porta::after{transform:none}.fecho--roxo h2 em{background-size:100% 3px}
+}
+@media (max-width:620px){.retrato--b{translate:none}.fecho--roxo{clip-path:none}}

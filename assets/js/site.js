@@ -72,3 +72,39 @@ if (ciclo && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     else if (!e.isIntersecting && t){ clearInterval(t); t = null; }
   }, {threshold:.3}).observe(ciclo);
 }
+
+/* Experiência de scroll: um só ciclo por frame que alimenta as variáveis de cada secção */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const raiz = document.documentElement;
+  const barra = document.createElement('div'); barra.className = 'progresso'; barra.setAttribute('aria-hidden','true');
+  document.body.appendChild(barra);
+  const heroC = document.querySelector('.hero--casa');
+  const trilho = document.querySelector('.faixa__trilho');
+  const anim = trilho && trilho.getAnimations ? trilho.getAnimations()[0] : null;
+  const sobre = document.getElementById('sobre');
+  const pil = document.querySelector('.pilares'), pilLis = pil ? [...pil.children] : [];
+  const fecho = document.querySelector('.fecho--roxo');
+  const lim = v => Math.min(1, Math.max(0, v));
+  let ultY = scrollY, vel = 0, pedido = false;
+  const frame = () => {
+    pedido = false;
+    const y = scrollY, h = innerHeight;
+    barra.style.setProperty('--lido', lim(y / (raiz.scrollHeight - h)).toFixed(4));
+    if (heroC){ const s = lim(y / heroC.offsetHeight); heroC.style.setProperty('--s', s.toFixed(4)); }
+    vel += ((y - ultY) - vel) * .2; ultY = y;
+    if (trilho){
+      trilho.style.setProperty('--sk', Math.max(-12, Math.min(12, -vel * .35)).toFixed(2) + 'deg');
+      if (anim) anim.playbackRate = Math.sign(vel || 1) * (1 + Math.min(6, Math.abs(vel) * .12));
+    }
+    if (sobre){ const r = sobre.getBoundingClientRect(); sobre.style.setProperty('--px', ((h - r.top) / (h + r.height) * 2 - 1).toFixed(3)); }
+    if (pil){
+      const r = pil.getBoundingClientRect(); const p = lim((h - r.top) / (h * .45));
+      pil.style.setProperty('--p', p.toFixed(3));
+      pilLis.forEach((li, k) => li.classList.toggle('acesa', p >= (k + .5) / pilLis.length));
+    }
+    if (fecho){ const r = fecho.getBoundingClientRect(); fecho.style.setProperty('--f', (1 - lim((h - r.top) / (h * .6))).toFixed(3)); }
+    if (Math.abs(vel) > .2) pedir();
+  };
+  const pedir = () => { if (!pedido){ pedido = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', pedir, {passive:true}); addEventListener('resize', pedir); frame();
+}
