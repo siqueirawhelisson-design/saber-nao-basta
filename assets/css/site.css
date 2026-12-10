@@ -192,7 +192,8 @@ p + p{margin-top:16px}
 .retrato img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
 .retrato--b img{aspect-ratio:1}
 .retrato figcaption{position:relative;margin-top:12px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
-.citacao{margin-top:32px;padding-left:22px;border-left:2px solid var(--roxo);font-weight:600;font-size:1.15rem;line-height:1.45;color:var(--tinta);max-width:40ch}
+.citacao{margin-top:32px;font-weight:600;font-size:1.15rem;line-height:1.45;color:var(--tinta);max-width:40ch}
+.citacao::before{content:"";display:block;width:28px;height:2px;margin-bottom:14px;background:var(--roxo)}
 
 /* ---------- Timeline que se desenha (página do Balneário, usada só aqui) ---------- */
 .linha-tempo{position:relative;list-style:none;padding-left:40px}
