@@ -259,6 +259,7 @@ p + p{margin-top:16px}
 .rodape__links{list-style:none;display:flex;flex-direction:column;gap:12px}
 .rodape__links li{display:flex;align-items:center;gap:12px}
 .ico-l{width:22px;height:22px;flex:none;fill:none;stroke:var(--roxo-claro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico-f{width:22px;height:22px;flex:none;fill:var(--roxo-claro)}
 .rodape__links a:hover{text-decoration:underline;text-underline-offset:3px}
 .rodape__lr svg{height:32px;width:auto;display:block}
 /* crédito obrigatório: clicável para o Instagram do Grupo Cado, nome em destaque */
