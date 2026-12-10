@@ -108,3 +108,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const pedir = () => { if (!pedido){ pedido = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', pedir, {passive:true}); addEventListener('resize', pedir); frame();
 }
+
+/* Depoimentos: o botão dá play com som e mostra os controlos; só um vídeo toca de cada vez */
+const depos = [...document.querySelectorAll('.depo')];
+depos.forEach(d => {
+  const v = d.querySelector('video'), b = d.querySelector('.depo__play');
+  b.addEventListener('click', () => {
+    depos.forEach(o => { if (o !== d){ o.querySelector('video').pause(); } });
+    d.classList.add('a-tocar'); v.controls = true; v.play();
+  });
+  v.addEventListener('play', () => depos.forEach(o => { if (o !== d) o.querySelector('video').pause(); }));
+});

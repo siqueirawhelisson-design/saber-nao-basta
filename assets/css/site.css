@@ -438,3 +438,21 @@ p + p{margin-top:16px}
   .porta::after{transform:none}.fecho--roxo h2 em{background-size:100% 3px}
 }
 @media (max-width:620px){.retrato--b{translate:none}.fecho--roxo{clip-path:none}}
+
+/* ---------- 04 · Depoimentos: dois vídeos verticais que endireitam ao entrar ---------- */
+.split--depo{grid-template-columns:.8fr 1.2fr;align-items:center}
+.depos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);max-width:640px;justify-self:end;width:100%}
+.depo--2{margin-top:clamp(40px,6vw,90px)}
+.depo__video{position:relative;aspect-ratio:512/910;border-radius:16px;overflow:hidden;background:var(--tinta)}
+.depo__video video{width:100%;height:100%;object-fit:cover;display:block}
+.depo__play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(11,11,11,.22);cursor:pointer;transition:background .35s}
+.depo__play svg{width:76px;height:76px;padding:22px 20px 22px 24px;border-radius:50%;background:#fff;fill:var(--roxo);transition:transform .35s var(--ease),background .35s,fill .35s}
+.depo__play:hover{background:rgba(11,11,11,.08)}
+.depo__play:hover svg{transform:scale(1.08);background:var(--roxo);fill:#fff}
+.depo.a-tocar .depo__play{display:none}
+.depo figcaption{margin-top:14px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.js .depo.rv{transform:translateY(60px) rotate(-5deg);transform-origin:bottom left;transition-duration:1.1s}
+.js .depo--2.rv{transform:translateY(60px) rotate(5deg);transform-origin:bottom right}
+.js .depo.rv.in{transform:none}
+@media (max-width:1000px){.split--depo{grid-template-columns:1fr}.depos{justify-self:start}}
+@media (max-width:480px){.depos{gap:12px}.depo__play svg{width:58px;height:58px;padding:16px 14px 16px 18px}}
