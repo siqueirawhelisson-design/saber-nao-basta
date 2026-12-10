@@ -6,235 +6,240 @@
 <!-- Segurança: só carrega recursos do próprio site, Google Fonts, Meta Pixel e o Apps Script dos leads -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Qual é o teu sabotador? | Whelisson Santos</title>
-<meta name="description" content="Há 4 sabotadores que fazem homens capazes travarem a própria vida. Em 3 minutos descobres o teu.">
-<meta property="og:title" content="Qual é o sabotador que trava a tua confiança?">
-<meta property="og:description" content="Há 4 sabotadores que fazem homens capazes travarem a própria vida. Em 3 minutos descobres o teu.">
+<title>Qual é o padrão que te faz começar e parar? | Whelisson Santos</title>
+<meta name="description" content="Há 4 padrões que fazem quem vive do próprio resultado começar com tudo e parar a meio. Em 3 minutos descobres o teu.">
+<meta property="og:title" content="Qual é o padrão que te faz começar e parar?">
+<meta property="og:description" content="Há 4 padrões que fazem quem vive do próprio resultado começar com tudo e parar a meio. Em 3 minutos descobres o teu.">
 <meta property="og:image" content="https://whelissonsantos.com/quiz/img/og.jpg">
 <meta property="og:url" content="https://whelissonsantos.com/quiz/">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#F6F5F7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Identidade Whelisson: preto quase puro + laranja vivo, Montserrat.
-   O laranja é brilho, nunca massa: números, barra de progresso, botão, detalhes. */
+/* Identidade do site whelissonsantos.com: papel claro + tinta + roxo oficial #8E0890, Montserrat.
+   O roxo é brilho, nunca massa: números, barra de progresso, botões, detalhes. */
 :root{
-  --preto:#0B0B0B;
-  --grafite:#151515;
-  --grafite-2:#1D1D1D;
+  --papel:#F6F5F7;
+  --nevoa:#ECEAEE;
   --branco:#FFFFFF;
-  --cinza:#BDBDBD;          /* 10,6:1 sobre o preto */
-  --cinza-2:#8A8A8A;
-  --laranja:#FF7A00;        /* 8,1:1 sobre o preto */
-  --queimado:#C2410C;
-  --linha:rgba(255,255,255,.12);
+  --tinta:#0B0B0B;
+  --texto:#1C1A1E;
+  --suave:#57535B;          /* 7,2:1 sobre o papel */
+  --roxo:#8E0890;           /* 13,9:1 sobre o papel */
+  --roxo-claro:#D25AE0;     /* sobre fundo escuro */
+  --linha:rgba(11,11,11,.12);
+  --linha-esc:rgba(255,255,255,.14);
   --f:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
-  --gutter:clamp(16px,5vw,40px);
+  --gutter:clamp(18px,5vw,44px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font:400 16px/1.65 var(--f);color:var(--branco);background:var(--preto);-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
-::selection{background:var(--laranja);color:var(--preto)}
+body{font:400 16px/1.65 var(--f);color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
+::selection{background:var(--roxo);color:#fff}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--laranja);outline-offset:3px}
+:focus-visible{outline:2px solid var(--roxo);outline-offset:3px}
 img{display:block;max-width:100%}
 
 .ecra{display:none;min-height:100svh}
 .ecra.ativo{display:block;animation:entra .6s var(--ease) both}
 @keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.miolo{width:100%;max-width:560px;margin:0 auto;padding:0 var(--gutter)}
-.largo{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+.miolo{width:100%;max-width:580px;margin:0 auto;padding:0 var(--gutter)}
+.largo{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
 
-.eyebrow{display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--laranja)}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(2.3rem,9.5vw,4.4rem);text-transform:uppercase}
-h2{font-size:clamp(1.6rem,5.6vw,2.4rem)}
+.eyebrow{display:flex;align-items:flex-start;gap:12px;font:700 .74rem/1.6 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--roxo)}
+.eyebrow::before{content:"";flex:none;width:28px;height:1px;margin-top:.8em;background:currentColor;opacity:.7}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;color:var(--tinta);text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.6vw,4.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,4.4vw,2.7rem)}
 h3{font-size:1.2rem}
-em{font-style:normal;color:var(--laranja)}
-.lead{font-size:1.05rem;color:var(--cinza);max-width:40ch}
+em{font-style:normal;color:var(--roxo)}
+.lead{font-size:1.08rem;color:var(--suave);max-width:44ch}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:16px 28px;border:0;border-radius:10px;background:var(--laranja);color:var(--preto);font-size:.95rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),box-shadow .3s,background .25s;-webkit-tap-highlight-color:transparent}
-.btn:hover{transform:translateY(-2px);background:#FF8F26}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:16px 32px;border:1px solid var(--roxo);border-radius:999px;background:var(--roxo);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .38s var(--ease),border-color .38s;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.btn:hover{border-color:var(--tinta)}
+.btn:hover::before{transform:scaleX(1)}
 .btn .seta{transition:transform .3s var(--ease)}
 .btn:hover .seta{transform:translateX(4px)}
 
 /* ---------- 1. Capa ---------- */
 #capa{position:relative;overflow:hidden}
-.capa-foto{position:relative;height:min(62svh,120vw);min-height:360px}
+.capa-topo{position:absolute;top:0;left:0;right:0;z-index:3;padding:22px var(--gutter)}
+.capa-topo a{font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.capa-foto{position:relative;height:min(58svh,118vw);min-height:340px;background:var(--nevoa)}
 .capa-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.capa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35) 0%,rgba(11,11,11,0) 25%,rgba(11,11,11,0) 55%,var(--preto) 100%)}
-.capa-texto{position:relative;z-index:2;margin-top:-70px;padding-bottom:44px}
-.capa-texto h1{margin:16px 0 18px}
-.capa-texto .lead{margin-bottom:32px}
-.micro{margin-top:14px;font-size:.78rem;color:var(--cinza-2);text-align:center;letter-spacing:.03em}
+.capa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,245,247,.6) 0%,rgba(246,245,247,0) 22%,rgba(246,245,247,0) 60%,var(--papel) 100%)}
+.capa-texto{position:relative;z-index:2;margin-top:-60px;padding-bottom:48px}
+.capa-texto h1{margin:18px 0 20px}
+.capa-texto .lead{margin-bottom:34px}
+.micro{margin-top:14px;font-size:.8rem;color:var(--suave);text-align:center}
 @media (min-width:860px){
   #capa.ativo{display:grid;grid-template-columns:1.1fr .9fr;min-height:100svh}
-  .capa-texto{grid-column:1;grid-row:1;margin:0;align-self:center;max-width:620px;justify-self:end;padding:80px clamp(32px,5vw,72px)}
-  .capa-texto .btn,.capa-texto .micro{max-width:380px}
+  .capa-texto{grid-column:1;grid-row:1;margin:0;align-self:center;max-width:660px;justify-self:end;padding:100px clamp(32px,5vw,80px) 80px}
+  .capa-texto .btn,.capa-texto .micro{max-width:400px}
   .capa-foto{grid-column:2;grid-row:1;height:auto;min-height:100svh}
   .capa-foto img{position:absolute;inset:0;object-position:50% 20%}
-  .capa-foto::after{background:linear-gradient(90deg,var(--preto) 0%,rgba(11,11,11,0) 35%)}
+  .capa-foto::after{background:linear-gradient(90deg,var(--papel) 0%,rgba(246,245,247,0) 30%)}
 }
 
 /* ---------- 2. Perguntas ---------- */
-.quiz-topo{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.quiz-topo .largo{display:flex;align-items:center;justify-content:space-between;height:60px}
-.assin{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.assin b{color:var(--laranja)}
+.quiz-topo{position:sticky;top:0;z-index:5;background:rgba(246,245,247,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+.quiz-topo .largo{display:flex;align-items:center;justify-content:space-between;height:64px}
+.assin{font-weight:700;font-size:1rem;letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
 .topo-dir{display:flex;align-items:center;gap:20px}
-.voltar{background:none;border:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--cinza);cursor:pointer;padding:10px 0}
-.voltar:hover{color:var(--laranja)}
+.voltar{background:none;border:0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--suave);cursor:pointer;padding:10px 0}
+.voltar:hover{color:var(--roxo)}
 .voltar[hidden]{display:none}
-.contador{font-size:.8rem;letter-spacing:.12em;color:var(--cinza);font-weight:600;font-variant-numeric:tabular-nums}
-.contador b{color:var(--laranja);font-weight:800}
-.progresso{height:3px;background:var(--grafite-2)}
-.progresso span{display:block;height:100%;width:100%;background:var(--laranja);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.pergunta{display:grid;gap:28px;padding:clamp(32px,7vh,88px) 0 64px}
-.num-pergunta{display:block;font-weight:900;font-size:clamp(3rem,10vw,6.5rem);line-height:.9;color:var(--laranja);letter-spacing:-.04em;margin:0 0 18px}
-.pergunta h2{font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.15;max-width:22ch}
-.incentivo{font-weight:700;font-size:1rem;color:var(--laranja);margin-top:20px}
-.nota{font-size:.9rem;color:var(--cinza);margin-top:14px}
+.contador{font-size:.82rem;letter-spacing:.1em;color:var(--suave);font-weight:600;font-variant-numeric:tabular-nums}
+.contador b{color:var(--roxo);font-weight:700}
+.progresso{height:3px;background:var(--linha)}
+.progresso span{display:block;height:100%;width:100%;background:var(--roxo);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.pergunta{display:grid;gap:28px;padding:clamp(36px,7vh,92px) 0 64px}
+.num-pergunta{display:block;font-weight:700;font-size:clamp(3rem,9vw,6rem);line-height:.9;color:var(--roxo);letter-spacing:-.04em;margin:0 0 18px}
+.pergunta h2{font-size:clamp(1.45rem,3.2vw,2.3rem);line-height:1.2;max-width:22ch}
+.incentivo{font-weight:600;font-size:1rem;color:var(--roxo);margin-top:20px}
+.nota{font-size:.92rem;color:var(--suave);margin-top:14px}
 .opcoes{list-style:none;display:grid;gap:10px;align-self:start}
-.opcao{position:relative;display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:var(--grafite);border:1px solid var(--linha);border-radius:10px;padding:18px 16px;font-size:1.02rem;line-height:1.45;cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease);-webkit-tap-highlight-color:transparent}
-.letra{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(255,122,0,.45);border-radius:8px;font-size:.78rem;font-weight:800;color:var(--laranja);transition:background .25s,color .25s}
+.opcao{position:relative;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;width:100%;text-align:left;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:18px;font-size:1.02rem;line-height:1.45;cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.letra{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(142,8,144,.35);border-radius:50%;font-size:.78rem;font-weight:700;color:var(--roxo);transition:background .25s,color .25s}
 @media (hover:hover){
-  .opcao:hover{border-color:var(--laranja);background:var(--grafite-2);transform:translateX(4px)}
-  .opcao:hover .letra{background:var(--laranja);color:var(--preto)}
+  .opcao:hover{border-color:var(--roxo);transform:translateX(4px)}
+  .opcao:hover .letra{background:var(--roxo);color:#fff}
 }
-.opcao.escolhida{border-color:var(--laranja);background:rgba(255,122,0,.1)}
-.opcao.escolhida .letra{background:var(--laranja);color:var(--preto)}
+.opcao.escolhida{border-color:var(--roxo);background:rgba(142,8,144,.06)}
+.opcao.escolhida .letra{background:var(--roxo);color:#fff}
 .opcoes.bloqueada .opcao{pointer-events:none}
 .troca{animation:troca .5s var(--ease) both}
 @keyframes troca{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 @media (min-width:900px){.pergunta{grid-template-columns:.95fr 1.05fr;gap:72px;padding-top:clamp(56px,10vh,110px)}}
 
 /* ---------- 3. Captura ---------- */
-.captura{padding:clamp(48px,10vh,88px) 0 56px}
-.captura h2{margin:16px 0 12px}
+.captura{padding:clamp(52px,10vh,92px) 0 56px}
+.captura h2{margin:18px 0 14px}
 .captura .lead{margin-bottom:32px}
 .campo{margin-bottom:20px}
-.campo label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:8px;color:var(--cinza)}
-.campo input{width:100%;height:54px;border:1px solid var(--linha);background:var(--grafite);padding:0 14px;font-size:1.05rem;border-radius:10px;transition:border-color .25s}
-.campo input:focus{outline:none;border-color:var(--laranja)}
-.campo.erro input{border-color:#FF5A4F}
-.msg-erro{display:none;font-size:.82rem;color:#FF8A80;margin-top:6px}
+.campo label{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:8px;color:var(--suave)}
+.campo input{width:100%;height:56px;border:1px solid var(--linha);background:var(--branco);padding:0 18px;font-size:1.05rem;border-radius:14px;transition:border-color .25s}
+.campo input:focus{outline:none;border-color:var(--roxo)}
+.campo.erro input{border-color:#C62828}
+.msg-erro{display:none;font-size:.84rem;color:#B3261E;margin-top:6px}
 .campo.erro .msg-erro{display:block}
-.tel{display:grid;grid-template-columns:84px 1fr;gap:10px}
+.tel{display:grid;grid-template-columns:90px 1fr;gap:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.consent{display:flex;gap:14px;align-items:flex-start;margin:26px 0;font-size:.88rem;line-height:1.55;color:var(--cinza);cursor:pointer}
-.consent input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;border:1px solid rgba(255,255,255,.35);border-radius:5px;margin-top:1px;display:grid;place-items:center;cursor:pointer;background:var(--grafite)}
-.consent input:checked{background:var(--laranja);border-color:var(--laranja)}
-.consent input:checked::after{content:"";width:6px;height:11px;border:solid var(--preto);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.privacidade{margin-top:16px;font-size:.76rem;color:var(--cinza-2);text-align:center}
+.consent{display:flex;gap:14px;align-items:flex-start;margin:26px 0;font-size:.9rem;line-height:1.55;color:var(--suave);cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;border:1px solid rgba(11,11,11,.35);border-radius:6px;margin-top:1px;display:grid;place-items:center;cursor:pointer;background:var(--branco)}
+.consent input:checked{background:var(--roxo);border-color:var(--roxo)}
+.consent input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.privacidade{margin-top:16px;font-size:.78rem;color:var(--suave);text-align:center}
 
 /* ---------- 4. A analisar ---------- */
 #analise{display:none;place-items:center;text-align:center}
 #analise.ativo{display:grid}
-.analise-linha{width:160px;height:3px;background:var(--grafite-2);margin:0 auto 24px;overflow:hidden;border-radius:3px}
-.analise-linha span{display:block;height:100%;width:100%;background:var(--laranja);transform:translateX(-100%);animation:carrega 2s var(--ease) forwards}
+.analise-linha{width:160px;height:3px;background:var(--linha);margin:0 auto 24px;overflow:hidden;border-radius:3px}
+.analise-linha span{display:block;height:100%;width:100%;background:var(--roxo);transform:translateX(-100%);animation:carrega 2s var(--ease) forwards}
 @keyframes carrega{to{transform:none}}
-#analise p{font-weight:700;font-size:1.2rem}
+#analise p{font-weight:600;font-size:1.2rem;color:var(--tinta)}
 
 /* ---------- 5. Resultado ---------- */
-.res-topo{padding:clamp(48px,8vw,100px) 0 clamp(48px,7vw,88px);background:var(--preto)}
+.res-topo{padding:clamp(56px,8vw,110px) 0 clamp(52px,7vw,96px);background:var(--tinta);color:rgba(255,255,255,.8)}
+.res-topo .eyebrow{color:var(--roxo-claro)}
 .res-grelha{display:grid;gap:40px;align-items:end}
 .res-cab{container-type:inline-size;min-width:0}
-.perfil-titulo{margin:16px 0 0;font-size:clamp(1.3rem,3.6vw,1.9rem);font-weight:700;line-height:1.25;color:var(--cinza)}
-.nome-perfil{display:block;font-weight:900;font-size:clamp(2.6rem,14cqi,5.6rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;color:var(--branco);margin-top:12px}
-.nome-perfil b{color:var(--laranja);font-weight:900}
-.espelho{font-size:clamp(1.08rem,2vw,1.3rem);line-height:1.55;color:var(--branco);margin-top:26px;max-width:40ch}
-.mapa{padding:26px 24px;background:var(--grafite);border:1px solid var(--linha);border-radius:12px}
-.mapa h3{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--cinza);margin-bottom:22px}
+.perfil-titulo{margin:18px 0 0;font-size:clamp(1.2rem,3.2vw,1.7rem);font-weight:500;line-height:1.3;color:rgba(255,255,255,.75)}
+.nome-perfil{display:block;font-weight:700;font-size:clamp(2.2rem,11cqi,4.8rem);line-height:.98;letter-spacing:-.035em;color:#fff;margin-top:14px}
+.nome-perfil b{color:var(--roxo-claro);font-weight:700}
+.espelho{font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.6;color:#fff;margin-top:26px;max-width:44ch}
+.mapa{padding:28px 26px;background:rgba(255,255,255,.04);border:1px solid var(--linha-esc);border-radius:20px}
+.mapa h3{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:22px}
 .barra{margin-bottom:18px}
 .barra:last-child{margin-bottom:0}
-.barra-topo{display:flex;justify-content:space-between;align-items:baseline;font-size:.92rem;margin-bottom:8px;color:var(--cinza)}
+.barra-topo{display:flex;justify-content:space-between;align-items:baseline;font-size:.94rem;margin-bottom:8px;color:rgba(255,255,255,.6)}
 .barra-topo strong{font-weight:600}
 .barra-topo span{font-variant-numeric:tabular-nums}
-.barra.dominante .barra-topo{color:var(--branco)}
-.barra.dominante .barra-topo strong,.barra.dominante .barra-topo span{font-weight:800}
-.barra.dominante .barra-topo span{color:var(--laranja)}
-.barra-trilho{height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.barra.dominante .barra-topo{color:#fff}
+.barra.dominante .barra-topo strong,.barra.dominante .barra-topo span{font-weight:700}
+.barra.dominante .barra-topo span{color:var(--roxo-claro)}
+.barra-trilho{height:6px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
 .barra-trilho i{display:block;height:100%;width:100%;border-radius:999px;background:rgba(255,255,255,.35);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
-.barra.dominante .barra-trilho i{background:var(--laranja)}
+.barra.dominante .barra-trilho i{background:var(--roxo-claro)}
 
-.res-corpo{padding:clamp(56px,8vw,110px) 0}
-.bloco-r{margin-top:clamp(56px,8vw,100px)}
+.res-corpo{padding:clamp(60px,8vw,116px) 0}
+.bloco-r{margin-top:clamp(60px,8vw,104px)}
 .bloco-r > .eyebrow{margin-bottom:24px}
 .abre{max-width:860px;margin:0 auto;text-align:center}
-.abre::before{content:"";display:block;width:40px;height:3px;background:var(--laranja);margin:0 auto 26px}
-.citacao{font-weight:800;font-size:clamp(1.4rem,3.4vw,2.4rem);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+.abre::before{content:"";display:block;width:48px;height:2px;background:var(--roxo);margin:0 auto 28px}
+.citacao{font-weight:600;font-size:clamp(1.4rem,3.2vw,2.3rem);line-height:1.28;letter-spacing:-.02em;color:var(--tinta);text-wrap:balance}
 .ecos{list-style:none;display:grid;gap:14px}
-.ecos li{position:relative;background:var(--grafite);border:1px solid var(--linha);border-radius:10px;padding:52px 24px 24px;font-weight:600;font-size:clamp(1.05rem,1.7vw,1.2rem);line-height:1.45}
-.ecos li::before{content:"\201C";position:absolute;top:8px;left:22px;font-weight:900;font-size:3rem;line-height:1;color:var(--laranja)}
-.custos{display:grid;gap:14px}
-.custo{padding:24px 22px 26px;background:var(--grafite);border:1px solid var(--linha);border-radius:10px}
-.custo span{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--laranja);margin-bottom:10px}
-.custo p{font-size:1.02rem;line-height:1.55}
-.faixa{background:var(--grafite);margin-top:clamp(56px,8vw,100px);padding:clamp(48px,7vw,88px) 0;border-block:1px solid var(--linha)}
+.ecos li{position:relative;background:var(--branco);border:1px solid var(--linha);border-radius:20px;padding:54px 26px 26px;font-weight:600;font-size:clamp(1.05rem,1.7vw,1.2rem);line-height:1.45;color:var(--tinta)}
+.ecos li::before{content:"\201C";position:absolute;top:10px;left:24px;font-weight:700;font-size:3rem;line-height:1;color:var(--roxo)}
+.custos{display:grid;border-top:1px solid var(--linha)}
+.custo{display:grid;gap:8px;align-content:start;padding:26px 0;border-bottom:1px solid var(--linha)}
+.custo span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--roxo)}
+.custo p{font-size:1.06rem;line-height:1.55;color:var(--texto);max-width:52ch}
+.faixa{background:var(--nevoa);margin-top:clamp(60px,8vw,104px);padding:clamp(52px,7vw,92px) 0}
 .faixa .eyebrow{margin-bottom:26px}
-.faixa ol{list-style:none;counter-reset:q;max-width:880px}
-.faixa li{counter-increment:q;display:grid;grid-template-columns:clamp(40px,6vw,60px) 1fr;align-items:baseline;padding:20px 0;border-top:1px solid var(--linha);font-weight:700;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.3}
+.faixa ol{list-style:none;counter-reset:q;max-width:900px}
+.faixa li{counter-increment:q;display:grid;grid-template-columns:clamp(44px,6vw,64px) 1fr;align-items:baseline;padding:22px 0;border-top:1px solid var(--linha);font-weight:600;font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.3;color:var(--tinta)}
 .faixa li:first-child{border-top:0;padding-top:0}
-.faixa li::before{content:counter(q,decimal-leading-zero);font-weight:900;font-size:.9em;color:var(--laranja)}
-.nota-ti{margin-top:22px;font-size:.95rem;color:var(--cinza)}
+.faixa li::before{content:counter(q,decimal-leading-zero);font-weight:700;font-size:.9em;color:var(--roxo)}
+.nota-ti{margin-top:22px;font-size:.96rem;color:var(--suave)}
+/* O que mudar: a clareza prometida na página inicial */
+.mudar{list-style:none;border-top:2px solid var(--roxo)}
+.mudar li{display:grid;grid-template-columns:clamp(52px,7vw,84px) 1fr;gap:8px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--linha)}
+.mudar li span{font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em;color:var(--roxo);line-height:1}
+.mudar li p{font-weight:600;font-size:clamp(1.08rem,2vw,1.35rem);line-height:1.4;color:var(--tinta);max-width:46ch}
 .forca-grelha{display:grid;gap:14px}
-.forca-cartao{padding:28px 26px;border-radius:12px;background:var(--grafite);border:1px solid var(--linha)}
-.forca-cartao span{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--laranja);margin-bottom:10px}
-.forca-cartao p{font-size:1.05rem;line-height:1.55}
+.forca-cartao{padding:30px 28px;border-radius:20px;background:var(--branco);border:1px solid var(--linha)}
+.forca-cartao span{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--roxo);margin-bottom:10px}
+.forca-cartao p{font-size:1.06rem;line-height:1.6}
 .forca-cartao.secundario{background:transparent}
-.forca-cartao.secundario p{color:var(--cinza)}
+.forca-cartao.secundario p{color:var(--suave)}
 @media (min-width:760px){
   .ecos{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .custos{grid-template-columns:repeat(3,1fr)}
+  .custos{grid-template-columns:repeat(3,1fr);column-gap:40px}
   .forca-grelha{grid-template-columns:1.1fr .9fr}
 }
 
-/* Venda */
-.venda-faixa{padding:clamp(56px,8vw,110px) 0 48px;background:var(--grafite);border-top:1px solid var(--linha)}
-.venda-grelha{display:grid;gap:44px;align-items:center}
-.venda h2{margin:16px 0 28px;max-width:20ch}
-.v-intro{color:var(--cinza-2);font-size:.92rem}
-.eco-medo{font-weight:600;font-size:1.2rem;line-height:1.4;color:var(--cinza);margin:6px 0 24px}
-.desejo{font-weight:900;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.2;margin:6px 0 24px;text-wrap:balance}
-.desejo::before{content:"\201C";color:var(--laranja)}
-.desejo::after{content:"\201D";color:var(--laranja)}
-.v-ponte{color:var(--branco);max-width:46ch}
-.oferta{padding:34px 26px;border:1px solid rgba(255,122,0,.5);border-radius:14px;text-align:center;background:linear-gradient(180deg,rgba(255,122,0,.07),rgba(255,122,0,0))}
-.oferta-rotulo{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza);margin-bottom:10px;font-weight:700}
-.oferta-nome{font-weight:900;font-size:clamp(1.3rem,2.4vw,1.7rem);text-transform:uppercase;line-height:1.2;margin-bottom:24px}
-.oferta-nome b{color:var(--laranja)}
-.preco{font-weight:900;font-size:2.6rem;line-height:1.1;margin:-8px 0 22px}
-.oferta .btn{min-height:62px;font-size:1rem}
-.seguro{margin-top:14px;font-size:.78rem;color:var(--cinza-2)}
-.partilhar{display:inline-block;margin-top:16px;background:none;border:0;color:var(--cinza);font-size:.85rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
-.partilhar:hover{color:var(--laranja)}
-.aviso-copia{font-size:.8rem;color:var(--laranja);min-height:1.2em;margin-top:4px}
-.viver{margin-top:28px}
-.viver h2{margin:14px 0 20px}
-.lista{list-style:none;counter-reset:n}
-.lista li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--linha)}
-.lista li::before{content:counter(n,decimal-leading-zero);font-size:.8rem;color:var(--laranja);font-weight:800;padding-top:3px}
+/* Convite para o grupo gratuito */
+.convite-faixa{padding:clamp(64px,9vw,120px) 0 56px;background:var(--roxo);color:rgba(255,255,255,.88)}
+.convite-faixa h2,.convite-faixa .desejo,.convite-faixa .eyebrow{color:#fff}
+.convite-grelha{display:grid;gap:44px;align-items:center}
+.convite h2{margin:18px 0 26px;max-width:20ch}
+.v-intro{color:rgba(255,255,255,.78);font-size:.95rem}
+.desejo{font-weight:700;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.25;margin:6px 0 24px;text-wrap:balance}
+.desejo::before{content:"\201C"}
+.desejo::after{content:"\201D"}
+.v-ponte{max-width:48ch}
+.oferta{padding:36px 28px;border-radius:24px;background:var(--branco);color:var(--texto);text-align:center}
+.oferta-rotulo{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--roxo);margin-bottom:12px;font-weight:700}
+.oferta-nome{font-weight:600;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.25;margin-bottom:18px;color:var(--tinta)}
+.oferta-lista{list-style:none;text-align:left;margin:0 auto 26px;max-width:360px;border-top:1px solid var(--linha)}
+.oferta-lista li{padding:12px 0 12px 26px;border-bottom:1px solid var(--linha);position:relative;font-size:.96rem;line-height:1.45}
+.oferta-lista li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--roxo)}
+.seguro{margin-top:14px;font-size:.82rem;color:var(--suave)}
+.partilhar{display:inline-block;margin-top:14px;background:none;border:0;color:var(--suave);font-size:.86rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
+.partilhar:hover{color:var(--roxo)}
+.aviso-copia{font-size:.82rem;color:var(--roxo);min-height:1.2em;margin-top:4px}
 
-.autor{display:grid;gap:30px;margin-top:clamp(56px,8vw,100px);padding-top:clamp(44px,6vw,72px);border-top:1px solid var(--linha)}
-.autor img{width:100%;max-width:320px;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 20%;border-radius:14px}
-.autor-rotulo{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--laranja);font-weight:800}
-.autor-nome{font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:12px 0 16px;text-transform:uppercase;letter-spacing:-.02em}
-.autor-bio{font-size:1.05rem;line-height:1.65;color:var(--cinza);max-width:52ch}
+.autor{display:grid;gap:30px;margin-top:clamp(56px,8vw,96px);padding-top:clamp(44px,6vw,72px);border-top:1px solid rgba(255,255,255,.25)}
+.autor img{width:100%;max-width:300px;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 16px 16px}
+.autor-rotulo{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;font-weight:700}
+.autor-nome{font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:12px 0 16px;letter-spacing:-.03em;color:#fff}
+.autor-bio{font-size:1.05rem;line-height:1.7;max-width:54ch}
 .redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.redes a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px 10px 16px;border:1px solid var(--linha);border-radius:999px;color:var(--branco);text-decoration:none;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:border-color .25s,color .25s}
-.redes svg{width:19px;height:19px;color:var(--laranja);flex:none}
-.redes a:hover{border-color:var(--laranja)}
+.redes a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px 10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;transition:border-color .25s,background .25s}
+.redes svg{width:19px;height:19px;flex:none}
+.redes a:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 @media (min-width:900px){
   .res-grelha{grid-template-columns:1.25fr .75fr;gap:72px}
-  .venda-grelha{grid-template-columns:1.1fr .9fr;gap:80px}
-  .autor{grid-template-columns:320px 1fr;gap:72px;align-items:center}
+  .convite-grelha{grid-template-columns:1.1fr .9fr;gap:80px}
+  .autor{grid-template-columns:300px 1fr;gap:72px;align-items:center}
 }
-.rodape{padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:.74rem;color:var(--cinza-2);border-top:1px solid var(--linha)}
-.rodape a{color:var(--cinza);text-decoration:none;border-bottom:1px solid rgba(255,122,0,.5)}
-.rodape a:hover{color:var(--laranja)}
+.rodape{padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:.78rem;color:rgba(255,255,255,.6);background:var(--tinta)}
+.rodape a{color:var(--roxo-claro);text-decoration:none;font-weight:600}
+.rodape a:hover{text-decoration:underline}
 
 .revela{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .revela.visto{opacity:1;transform:none}
@@ -248,13 +253,14 @@ em{font-style:normal;color:var(--laranja)}
 
 <!-- ============ 1. CAPA ============ -->
 <section id="capa" class="ecra ativo" aria-labelledby="t-capa">
+  <div class="capa-topo"><a href="/">Whelisson Santos</a></div>
   <div class="capa-foto"><img src="img/capa.webp" alt="" fetchpriority="high"></div>
   <div class="miolo capa-texto">
     <p class="eyebrow">Teste gratuito · 3 minutos</p>
-    <h1 id="t-capa">Qual é o sabotador que trava a tua <em>confiança?</em></h1>
-    <p class="lead">Há 4 sabotadores que fazem homens capazes travarem a própria vida. Em 3 minutos descobres qual é o teu e o que fazer com ele.</p>
+    <h1 id="t-capa">Qual é o padrão que te faz começar com tudo e parar a <em>meio?</em></h1>
+    <p class="lead">Há 4 padrões que sabotam a consistência de quem vive do próprio resultado. Em 3 minutos descobres qual é o teu e sais com clareza do que mudar.</p>
     <button class="btn" id="btnComecar">Começar o teste <span class="seta" aria-hidden="true">→</span></button>
-    <p class="micro">20 perguntas, sem respostas certas ou erradas.</p>
+    <p class="micro">16 perguntas, sem respostas certas ou erradas.</p>
   </div>
 </section>
 
@@ -262,13 +268,13 @@ em{font-style:normal;color:var(--laranja)}
 <section id="quiz" class="ecra" aria-live="polite">
   <div class="quiz-topo">
     <div class="largo">
-      <span class="assin">Whelisson <b>Santos</b></span>
+      <a class="assin" href="/">Whelisson Santos</a>
       <div class="topo-dir">
         <button class="voltar" id="btnVoltar" hidden>← Voltar</button>
-        <span class="contador" id="contador"><b>01</b> / 20</span>
+        <span class="contador" id="contador"><b>01</b> / 16</span>
       </div>
     </div>
-    <div class="progresso" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="barraProg"><span></span></div>
+    <div class="progresso" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="barraProg"><span></span></div>
   </div>
   <div class="largo">
     <div class="pergunta" id="pergunta">
@@ -287,8 +293,8 @@ em{font-style:normal;color:var(--laranja)}
 <section id="captura" class="ecra">
   <div class="miolo captura">
     <p class="eyebrow">Teste concluído</p>
-    <h2>O teu resultado está <em>pronto.</em></h2>
-    <p class="lead">Diz-me para onde o envio e vês já o teu sabotador, o que ele te está a custar e como sair dele.</p>
+    <h2>O teu resultado está <em>pronto</em></h2>
+    <p class="lead">Diz-me para onde o envio e vês já o teu padrão, o que ele te está a custar e o que mudar a partir de hoje.</p>
     <form id="form" novalidate>
       <div class="hp" aria-hidden="true"><label>Empresa <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></label></div>
       <div class="campo" id="c-nome">
@@ -338,7 +344,7 @@ em{font-style:normal;color:var(--laranja)}
           <p class="espelho" id="r-espelho"></p>
         </div>
         <div class="mapa revela">
-          <h3>Mapa dos teus sabotadores</h3>
+          <h3>Mapa dos teus padrões</h3>
           <div id="barras"></div>
         </div>
       </div>
@@ -348,7 +354,7 @@ em{font-style:normal;color:var(--laranja)}
   <div class="res-corpo">
     <div class="largo">
       <div class="abre revela">
-        <p class="citacao">Isto não é quem tu és, é um padrão que aprendeste para te protegeres, <em>e um padrão treina-se para mudar.</em></p>
+        <p class="citacao">Isto não é quem tu és, é um padrão que aprendeste, <em>e um padrão pode ser governado</em></p>
       </div>
 
       <div class="bloco-r revela" id="b-respostas">
@@ -357,7 +363,7 @@ em{font-style:normal;color:var(--laranja)}
       </div>
 
       <div class="bloco-r revela">
-        <p class="eyebrow">O que isto te está a custar</p>
+        <p class="eyebrow">O que este padrão te está a custar</p>
         <div class="custos" id="r-custos"></div>
       </div>
     </div>
@@ -371,39 +377,40 @@ em{font-style:normal;color:var(--laranja)}
     </div>
 
     <div class="largo">
+      <div class="bloco-r revela">
+        <p class="eyebrow">O que mudar a partir de hoje</p>
+        <ol class="mudar" id="r-mudar"></ol>
+      </div>
       <div class="bloco-r revela forca-grelha">
         <div class="forca-cartao"><span>A tua força</span><p id="r-forca"></p></div>
-        <div class="forca-cartao secundario"><span>O teu segundo sabotador</span><p id="r-secundario"></p></div>
+        <div class="forca-cartao secundario"><span>O teu segundo padrão</span><p id="r-secundario"></p></div>
       </div>
     </div>
   </div>
 
-  <div class="venda-faixa">
+  <div class="convite-faixa">
     <div class="largo">
-      <div class="venda-grelha">
-        <div class="venda revela">
+      <div class="convite-grelha">
+        <div class="convite revela">
           <p class="eyebrow">O teu próximo passo</p>
           <h2 id="v-titulo"></h2>
-          <p class="v-intro">Disseste que, daqui a um ano, o que mais te pesaria era</p>
-          <p class="eco-medo" id="v-medo"></p>
-          <p class="v-intro">E que, nos próximos meses, querias ter</p>
+          <p class="v-intro">Disseste que, nos próximos meses, querias ter</p>
           <p class="desejo" id="v-desejo"></p>
-          <p class="v-ponte" id="r-ponte"></p>
+          <p class="v-ponte">Um padrão governa-se com prática, semana a semana, e é mais fácil quando tens uma equipa ao lado. Por isso criei uma comunidade gratuita no WhatsApp para quem vive do próprio resultado e quer treinar a consistência.</p>
         </div>
         <div>
           <div class="oferta revela">
-            <p class="oferta-rotulo">Curso</p>
-            <p class="oferta-nome" id="nomeCurso"></p>
-            <p class="preco" id="preco" hidden></p>
-            <a class="btn js-checkout" id="btnCheckout" href="#" target="_blank" rel="noopener">Quero ganhar confiança <span class="seta" aria-hidden="true">→</span></a>
-            <p class="seguro" id="seguro">Pagamento seguro através da Hotmart.</p>
+            <p class="oferta-rotulo">Comunidade gratuita</p>
+            <p class="oferta-nome">Entra no grupo e treina o teu padrão com a <em>equipa</em></p>
+            <ul class="oferta-lista">
+              <li>Desafios práticos para pores em ação o que descobriste aqui</li>
+              <li>Conteúdos sobre energia, padrões, confiança, consistência e identidade</li>
+              <li>Pessoas que vivem do próprio resultado, como tu</li>
+            </ul>
+            <a class="btn js-grupo" id="btnGrupo" href="#" target="_blank" rel="noopener">Quero entrar no grupo gratuito <span class="seta" aria-hidden="true">→</span></a>
+            <p class="seguro">Gratuito, e sais quando quiseres.</p>
             <button class="partilhar" id="btnPartilhar" type="button">Partilhar o meu resultado</button>
             <p class="aviso-copia" id="avisoCopia" aria-live="polite"></p>
-          </div>
-          <div class="viver revela" id="blocoViver">
-            <p class="eyebrow">Dentro do curso</p>
-            <h2>O que vais <em>treinar.</em></h2>
-            <ul class="lista" id="listaViver"></ul>
           </div>
         </div>
       </div>
@@ -416,6 +423,7 @@ em{font-style:normal;color:var(--laranja)}
           <p class="autor-bio" id="bioAutor"></p>
           <div class="redes">
             <a href="https://www.instagram.com/whelissonsantos/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+            <a href="/"><span>Conhecer o site</span></a>
           </div>
         </div>
       </div>
@@ -428,162 +436,138 @@ em{font-style:normal;color:var(--laranja)}
 /* =====================================================================
    CONFIGURAÇÃO: troca só estes valores
    ===================================================================== */
-const LINK_CHECKOUT   = "";   // link Hotmart do curso. Vazio = o botão abre o WhatsApp
-const NOME_CURSO      = "O teu curso de <b>confiança</b>";   // nome que aparece no cartão da oferta
-const PRECO           = "";   // vazio = o preço não aparece (ex.: "97 €")
+const LINK_GRUPO      = "https://chat.whatsapp.com/Lb2lbgGcRlxBcj7z9tw6Rr";   // grupo GRATUITO da comunidade. Vazio = o botão abre o WhatsApp do Whelisson
 const URL_APPS_SCRIPT = "";   // URL do Web App do Google Apps Script (termina em /exec)
-const WHATSAPP        = "351933345075";
+const WHATSAPP        = "351931158262";
 const PIXEL_ID        = "";   // ID do Meta Pixel (vazio = desligado)
-const BIO = "Trabalho com alta performance, uma forma de pensar que trouxe do desporto. Ajudo homens a construir confiança através da ação, para deixarem de esperar o momento certo e passarem a viver a vida que sabem que conseguem ter.";
-// Vazio = o bloco "O que vais treinar" fica escondido. Para o mostrar, põe 4 a 5 frases.
-const O_QUE_VAIS_TREINAR = [];
+const BIO = "Sou ex-atleta profissional, vice-campeão brasileiro de andebol e meio-maratonista. Hoje ajudo empresários a pararem de se sabotar e a reconhecerem os padrões que os travam, com a mentalidade de atleta e a consistência que aprendi no desporto.";
 
 /* =====================================================================
-   PERFIS (os 4 sabotadores)
+   PADRÕES (os 4 perfis). As chaves P, A, I, C mantêm-se por causa da planilha.
    ===================================================================== */
 const PERFIS = {
-  P:{nome:"Adiador", artigo:"O ADIADOR", de:"do Adiador", art:"o Adiador",
-     espelho:"Sabes o que queres e tens capacidade para lá chegar, mas estás sempre à espera de te sentir pronto, e esse dia nunca chega.",
-     custos:[["No trabalho","Projetos parados à espera do momento certo, enquanto outros com menos talento avançam."],
-             ["Nas relações","Conversas importantes que ficam para depois até ser tarde demais."],
-             ["Contigo","A sensação de estares a desperdiçar o teu potencial, um bocadinho todos os dias."]],
-     perguntas:["Há quanto tempo dizes que vais começar?","O que farias esta semana se soubesses que não ias falhar?","Quem já avançou com metade da tua preparação?"],
-     forca:"És exigente, pensas antes de agir e queres fazer bem feito. Quando aprenderes a agir antes de estares pronto, essa exigência passa a jogar a teu favor.",
-     ponte:"No curso vais treinar a confiança que nasce da ação, com passos pequenos e diários, em vez de esperar sentir-te pronto para começar.",
-     sec:"por isso há alturas em que ficas à espera do momento perfeito em vez de avançar."},
-  A:{nome:"Bom Rapaz", artigo:"O BOM RAPAZ", de:"do Bom Rapaz", art:"o Bom Rapaz",
-     espelho:"És aquele de quem todos gostam, o que ajuda e não cria problemas. Mas, à força de agradar a toda a gente, deixaste de saber o que tu queres.",
-     custos:[["No trabalho","Ficas com o que ninguém quer fazer e és o último a ser lembrado na hora do reconhecimento."],
-             ["Nas relações","Dizes sim quando querias dizer não, e depois ficas com raiva em silêncio."],
-             ["Contigo","Uma vida confortável para os outros e apertada para ti."]],
-     perguntas:["Quantas vezes disseste sim esta semana quando querias dizer não?","O que é que tu queres, sem pensar no que os outros vão achar?","Se começasses a pôr limites, quem se afastaria, e valeria a pena mantê-lo por perto?"],
-     forca:"És leal, generoso e tens uma sensibilidade que muitos homens não têm. Quando a usares também contigo, ganhas respeito e não só simpatia.",
-     ponte:"No curso vais aprender a pôr limites, a dizer o que pensas e a ser respeitado sem deixares de ser boa pessoa.",
-     sec:"por isso também te custa dizer não e acabas por te pôr em último lugar."},
-  I:{nome:"Invisível", artigo:"O INVISÍVEL", de:"do Invisível", art:"o Invisível",
-     espelho:"Tens ideias, opiniões e valor para mostrar, mas aprendeste que é mais seguro não dar nas vistas, e por isso o mundo só conhece uma versão pequena de ti.",
-     custos:[["No trabalho","Promoções e oportunidades que vão para quem fala mais alto, mesmo sabendo menos do que tu."],
-             ["Nas relações","Pessoas que convivem contigo há anos sem te conhecerem de verdade."],
-             ["Contigo","Saberes do que és capaz e mais ninguém saber."]],
-     perguntas:["Quantas vezes este mês pensaste algo importante e ficaste calado?","Que oportunidade deixaste passar por medo de seres visto?","Quem estaria a ganhar com as tuas ideias se as dissesses em voz alta?"],
-     forca:"És observador, ponderado e profundo. Quando a tua voz sair, vai ter peso.",
-     ponte:"No curso vais ganhar coragem para te mostrares e ocupar o teu espaço, de forma gradual e segura.",
-     sec:"por isso há alturas em que guardas para ti o que merecia ser dito em voz alta."},
-  C:{nome:"Comparador", artigo:"O COMPARADOR", de:"do Comparador", art:"o Comparador",
-     espelho:"Olhas à tua volta e há sempre alguém com mais dinheiro, melhor corpo ou mais sucesso, e o teu próprio caminho parece sempre pequeno.",
-     custos:[["No trabalho","Decisões tomadas para acompanhar os outros e não para seguir o teu plano."],
-             ["Nas relações","Um aperto silencioso quando um amigo conquista alguma coisa."],
-             ["Contigo","Conquistas que perdem o brilho poucos minutos depois de as teres."]],
-     perguntas:["Quanto do que queres é teu, e quanto é reflexo do que vês nos outros?","Que conquista tua desvalorizaste este ano porque alguém tinha feito mais?","Como seria o teu caminho se ninguém estivesse a ver?"],
-     forca:"Tens ambição e sabes reconhecer o que é bom. Falta virares esse olhar para o teu próprio progresso.",
-     ponte:"No curso vais trocar a comparação por um plano teu, medido pelo teu progresso e não pelo dos outros.",
-     sec:"por isso o caminho dos outros ainda te distrai, às vezes, do valor do teu."}
+  P:{nome:"Momento Certo", grande:["O ","MOMENTO CERTO"], art:"o padrão do Momento Certo",
+     espelho:"Tens ideias e capacidade, mas só avanças quando sentes que está tudo preparado, e esse momento nunca chega. Enquanto preparas, ninguém te pode julgar, e é por isso que o padrão se mantém.",
+     custos:[["No negócio","Ofertas, conteúdos e projetos que ficam meses na gaveta enquanto outros, menos preparados, já estão a vender."],
+             ["Na faturação","Cada semana de preparação a mais é uma semana sem clientes novos."],
+             ["Contigo","A sensação de estares sempre a um passo de começar."]],
+     perguntas:["Há quanto tempo dizes que está quase?","O que lançarias esta semana se aceitasses fazê-lo numa versão simples?","Quem está a vender aquilo que tu ainda estás a preparar?"],
+     mudar:["Define uma versão mínima do teu próximo passo e dá-lhe um prazo de 7 dias.","Troca a pergunta “está perfeito?” por “já é útil para alguém?”.","Mostra o que tens a uma pessoa antes de o achares perfeito, e melhora com o que ouvires."],
+     forca:"És exigente e queres fazer bem feito. Quando passares a agir antes de estar tudo perfeito, essa exigência vai servir para melhorar o que já está no mercado.",
+     sec:"por isso há alturas em que ficas à espera de ter tudo preparado em vez de avançar."},
+  A:{nome:"Fogos dos Outros", grande:["OS ","FOGOS DOS OUTROS"], art:"o padrão dos Fogos dos Outros",
+     espelho:"És quem resolve, quem atende e quem não falha a ninguém, e por isso o teu próprio plano fica sempre para o fim do dia, quando já não sobra energia.",
+     custos:[["No negócio","Passas o dia a reagir a pedidos e sobra pouco tempo para o que faz o negócio crescer."],
+             ["Na faturação","Descontos, favores e horas a mais que nunca chegas a cobrar."],
+             ["Contigo","O cansaço de quem dá muito e avança pouco."]],
+     perguntas:["Quantas horas desta semana foram mesmo para o teu objetivo?","A que pedido disseste que sim quando querias dizer que não?","O que mudava se a primeira hora do teu dia fosse só tua?"],
+     mudar:["Reserva a primeira hora do dia para o teu objetivo, antes de abrires as mensagens.","Antes de dizeres que sim, pergunta-te o que deixas de fazer por ti.","Combina por escrito o que está incluído em cada trabalho e cobra o que fica de fora."],
+     forca:"És responsável, generoso e as pessoas confiam em ti. Quando aplicares essa responsabilidade também aos teus objetivos, o teu crescimento acelera.",
+     sec:"por isso também te custa dizer que não e acabas por pôr o teu plano em último lugar."},
+  I:{nome:"Próxima Ideia", grande:["A ","PRÓXIMA IDEIA"], art:"o padrão da Próxima Ideia",
+     espelho:"Começas com tudo, mas quando a novidade passa aparece uma ideia que parece melhor, e o que estava a meio fica para trás.",
+     custos:[["No negócio","Vários projetos começados e nenhum com tempo suficiente para dar resultado."],
+             ["Na faturação","Dinheiro e energia investidos em começos que nunca chegam ao retorno."],
+             ["Contigo","A dúvida de nunca saberes se a ideia era má ou se desististe cedo demais."]],
+     perguntas:["Quantos projetos começaste no último ano, e quantos levaste até ao fim?","O que aconteceria se desses 90 dias a uma só ideia?","A ideia nova é mesmo melhor ou é só nova?"],
+     mudar:["Escolhe uma só prioridade para os próximos 90 dias e escreve-a num sítio onde a vejas todos os dias.","Guarda as ideias novas numa lista e só voltas a elas quando a atual der resultado.","Quando te apetecer mudar, pergunta-te se a ideia é má ou se só chegaste à parte difícil."],
+     forca:"És criativo, vês oportunidades onde os outros não veem e tens energia para começar. Quando juntares foco a isso, crias o que muita gente não consegue.",
+     sec:"por isso há alturas em que uma ideia nova te tira do que estava a meio."},
+  C:{nome:"Tudo ou Nada", grande:["O ","TUDO OU NADA"], art:"o padrão do Tudo ou Nada",
+     espelho:"Tens semanas em que fazes tudo e semanas em que não fazes nada, e cada falha parece a prova de que tens de recomeçar do zero.",
+     custos:[["No negócio","Clientes e seguidores que te veem aparecer com força e depois desaparecer."],
+             ["Na faturação","Meses bons seguidos de meses fracos, sem um resultado que se mantenha."],
+             ["Contigo","A sensação de recomeçar sempre e nunca sair do mesmo sítio."]],
+     perguntas:["Qual é o mínimo que conseguias fazer até no teu pior dia?","O que mudava se uma falha fosse só um dia, e não a semana inteira?","Estás a depender da motivação ou de um compromisso?"],
+     mudar:["Define o teu mínimo diário, tão pequeno que o consigas cumprir mesmo num dia mau.","Nunca falhes dois dias seguidos, porque falhar um é normal e dois é o início do padrão.","Mede a tua semana pela constância e não pela intensidade."],
+     forca:"Tens intensidade e uma enorme capacidade de entrega. Quando a distribuíres ao longo do tempo, o resultado deixa de ter picos e passa a crescer.",
+     sec:"por isso há semanas em que a intensidade dá lugar a uma paragem."}
 };
 
 /* =====================================================================
-   PERGUNTAS (cada opção aponta para um sabotador; a ordem é baralhada)
+   PERGUNTAS (cada opção aponta para um padrão; a ordem é baralhada)
    ===================================================================== */
 const PERGUNTAS = [
-  {t:"Tens uma ideia numa reunião ou numa conversa com o teu chefe. O que costuma acontecer?", o:{
-    P:"Guardo-a até a ter bem pensada, e muitas vezes alguém diz o mesmo antes de mim.",
-    A:"Primeiro tento perceber o que ele quer ouvir.",
-    I:"Não digo nada e fico com ela para mim.",
-    C:"Hesito, porque há sempre alguém na sala que parece saber mais."}},
-  {t:"Vês uma mulher que te interessa. O que fazes?", o:{
-    P:"Fico a pensar na frase certa até ela se ir embora.",
-    A:"Se falo, esforço-me tanto para ser simpático que deixo de ser eu.",
-    I:"Não faço nada e convenço-me de que ela nem reparou em mim.",
-    C:"Penso logo que ela deve preferir alguém com outro físico ou mais dinheiro."}},
-  {t:"Tens de pedir um aumento ou definir o preço do teu trabalho.", o:{
-    P:"Só peço quando sentir que o meu trabalho está impecável.",
-    A:"Fico com medo de parecer ganancioso.",
-    I:"Espero que reparem no meu valor sem eu ter de dizer nada.",
-    C:"Vejo quanto os outros cobram e peço um pouco abaixo."}},
-  {t:"Um amigo pede-te um favor numa semana em que já estás no limite.", o:{
-    P:"Ajudo, mas fico tenso porque o resto vai ficar mal feito.",
-    A:"Digo que sim, porque dizer não deixa-me mal durante dias.",
-    I:"Aceito e não digo a ninguém o quanto isso me pesa.",
-    C:"Aceito, porque os outros parecem dar conta de tudo sem se queixar."}},
-  {t:"Começas um treino, uma dieta ou um projeto novo. O que costuma acontecer?", o:{
-    P:"Passo semanas a preparar o plano perfeito antes de começar a sério.",
-    A:"Dou tudo enquanto alguém está a ver e perco o gás quando ninguém repara.",
-    I:"Faço em silêncio, para ninguém saber se eu desistir.",
-    C:"Vejo os resultados dos outros e sinto que estou sempre atrasado."}},
-  {t:"Um amigo conta-te que foi promovido ou abriu um negócio. O que sentes primeiro?", o:{
-    P:"Fico contente, e logo a seguir lembro-me de tudo o que eu ainda não comecei.",
-    A:"Dou-lhe os parabéns e nem falo das minhas coisas.",
-    I:"Dou-lhe os parabéns e fujo da pergunta \"e tu, como estás?\"",
-    C:"Fico contente por ele, com um aperto no peito."}},
-  {t:"Recebes um elogio sincero.", o:{
-    P:"Agradeço e penso no que podia ter feito melhor.",
-    A:"Devolvo logo o elogio à outra pessoa.",
-    I:"Fico sem jeito e mudo de assunto.",
-    C:"Agradeço, mas acho que há quem mereça mais do que eu."}},
-  {t:"Discordas da tua namorada, da tua mulher ou de um amigo num assunto importante.", o:{
-    P:"Só falo quando tiver o argumento perfeito, e às vezes esse dia não chega.",
-    A:"Cedo para evitar discussão, mesmo achando que tenho razão.",
-    I:"Fecho-me e guardo o que penso.",
-    C:"Assumo que o outro sabe mais do que eu."}},
-  {t:"Alguém faz uma piada sobre ti à frente de outras pessoas e magoa.", o:{
-    P:"Passo o resto do dia a pensar no que devia ter respondido.",
-    A:"Rio-me para não estragar o ambiente.",
-    I:"Não digo nada e afasto-me.",
-    C:"Penso que outro homem teria sabido pôr a pessoa no lugar."}},
-  {t:"Estás num jantar ou num evento com pessoas que não conheces. O que fazes?", o:{
-    P:"Penso tanto antes de cada frase que acabo por falar pouco.",
-    A:"Concordo com quase tudo para cair bem.",
-    I:"Fico no telemóvel ou perto de quem já conheço.",
-    C:"Dou por mim a medir o trabalho, o carro e o corpo de cada um."}},
+  {t:"Decides que esta semana vais finalmente tratar daquele projeto importante. O que costuma acontecer?", o:{
+    P:"Passo a semana a preparar e a pesquisar, e o projeto fica para a seguinte.",
+    A:"Chegam pedidos de clientes e da família, e o meu projeto fica para o fim.",
+    I:"Começo com tudo, mas a meio da semana já tenho outra ideia que me entusiasma mais.",
+    C:"Faço tudo em dois dias de fogo e depois desapareço do projeto."}},
+  {t:"Começas uma rotina nova, seja treino, prospeção ou conteúdo. Ao fim de duas semanas:", o:{
+    P:"Ainda estou a ajustar o plano para que fique perfeito.",
+    A:"Já a deixei, porque os outros precisaram mais de mim.",
+    I:"Já a troquei por outro método que me pareceu melhor.",
+    C:"Falhei um dia, depois outro, e larguei tudo."}},
+  {t:"Tens de publicar conteúdo para o teu negócio.", o:{
+    P:"Gravo várias vezes e acabo por não publicar, porque não ficou bom o suficiente.",
+    A:"Fica sempre para depois das urgências do dia.",
+    I:"Experimento um formato novo todas as semanas e não dou tempo a nenhum.",
+    C:"Publico todos os dias durante uma semana e depois paro um mês."}},
+  {t:"Um cliente pede-te um desconto ou um favor fora do combinado.", o:{
+    P:"Aceito, porque sinto que o meu trabalho ainda não está ao nível do preço cheio.",
+    A:"Digo que sim, mesmo sabendo que me vai custar tempo que não tenho.",
+    I:"Aceito, e já estou a pensar num serviço novo para compensar.",
+    C:"Numa semana aceito tudo e na seguinte recuso tudo de uma vez."}},
+  {t:"Vês alguém a lançar um curso, uma estratégia ou uma ferramenta nova.", o:{
+    P:"Guardo para estudar com calma antes de aplicar, e raramente aplico.",
+    A:"Até gostava, mas não tenho tempo para mim.",
+    I:"Compro ou começo logo, mesmo a meio do que estava a fazer.",
+    C:"Fico com vontade, faço tudo de uma vez e paro quando a vontade passa."}},
   {t:"Ao fim do dia, que pensamento te visita mais vezes?", o:{
-    P:"“Amanhã começo a sério.”",
-    A:"“Resolvi a vida de toda a gente menos a minha.”",
-    I:"“Mais um dia em que ninguém soube o que eu penso.”",
-    C:"“Já devia estar muito mais à frente.”"}},
-  {t:"Erras à frente de outras pessoas. O que te custa mais?", o:{
-    P:"Não ter estado à altura do que eu esperava de mim.",
-    A:"A ideia de ter desiludido alguém.",
-    I:"Ter ficado exposto, com toda a gente a olhar.",
-    C:"Saber que outro no meu lugar não teria falhado."}},
-  {t:"Pensas em publicar um vídeo ou uma opinião tua nas redes sociais.", o:{
-    P:"Gravo dez vezes e acabo por não publicar.",
-    A:"Fico a pensar no que os amigos e a família vão dizer.",
-    I:"Nem gravo, prefiro não me expor.",
-    C:"Vejo quem já faz isso melhor do que eu e desisto."}},
-  {t:"Qual destas frases já disseste a ti mesmo?", o:{
-    P:"“Ainda não estou pronto.”",
-    A:"“Não quero chatear ninguém.”",
-    I:"“Não é nada de especial.”",
-    C:"“Quem sou eu ao lado dele?”"}},
-  {t:"Estás a passar uma fase difícil e precisas de ajuda.", o:{
-    P:"Resolvo sozinho, porque assim garanto que fica bem feito.",
-    A:"Não peço, para não ser um peso para ninguém.",
-    I:"Ninguém percebe que estou mal, e eu também não digo.",
-    C:"Aguento calado, porque os outros parecem aguentar sem ajuda."}},
-  {t:"Olhas para o espelho depois do banho. O que pensas?", o:{
-    P:"“Quando estiver em forma, aí sim vou sentir-me bem.”",
-    A:"Penso no que os outros acham do meu aspeto.",
-    I:"Evito olhar durante muito tempo.",
-    C:"Lembro-me logo de alguém com o corpo que eu queria ter."}},
-  {t:"Tens um sonho ou um projeto guardado há anos. Porque é que ainda não avançou?", o:{
-    P:"Ainda não é o momento certo, preciso de me preparar mais.",
-    A:"Há sempre alguém ou alguma coisa mais urgente primeiro.",
-    I:"Tenho receio do que vão pensar ou dizer.",
-    C:"Já há tanta gente a fazer isso, e melhor do que eu."}},
-  {t:"Na tua relação, quando alguma coisa te incomoda, o que fazes?", o:{
-    P:"Espero pelo momento certo para falar, e ele raramente aparece.",
-    A:"Engulo para manter a paz.",
-    I:"Fecho-me e a outra pessoa nunca chega a saber.",
-    C:"Penso que o problema sou eu e que outro faria melhor no meu lugar."}},
-  {t:"Imagina que daqui a um ano a tua vida está igual. O que te pesaria mais?", o:{
-    P:"Ter passado mais um ano à espera de estar pronto.",
-    A:"Ter vivido mais um ano para agradar aos outros.",
-    I:"Continuar sem ninguém saber do que sou capaz.",
-    C:"Ver os outros avançar enquanto eu fiquei parado."}},
+    P:"“Amanhã, com mais calma, faço como deve ser.”",
+    A:"“Resolvi tudo para toda a gente e nada para mim.”",
+    I:"“Tenho tantas ideias e nenhuma terminada.”",
+    C:"“Hoje não fiz nada, a semana já está perdida.”"}},
+  {t:"Tens uma meta de faturação para o mês.", o:{
+    P:"Passo os primeiros dias a montar o plano e a ação começa tarde.",
+    A:"As urgências do dia a dia comem o tempo que era para vender.",
+    I:"A meio do mês mudo de estratégia, porque a primeira parecia lenta.",
+    C:"Vendo muito numa semana e depois abrando até ao fim do mês."}},
+  {t:"Quando falhas um compromisso contigo próprio:", o:{
+    P:"Penso que ainda não era a altura e adio para quando tiver mais condições.",
+    A:"Justifico com o que tive de fazer pelos outros.",
+    I:"Quase nem me lembro, porque entretanto comecei outra coisa.",
+    C:"Sinto que estraguei tudo e desisto do resto da semana."}},
+  {t:"Como está o teu telemóvel ou o teu computador neste momento?", o:{
+    P:"Cheio de planos, cursos guardados e notas para “um dia”.",
+    A:"Cheio de mensagens de outras pessoas por responder.",
+    I:"Cheio de projetos começados e ideias por explorar.",
+    C:"Cheio de aplicações de hábitos que usei durante uma semana."}},
+  {t:"Alguém te pergunta como vai aquele projeto de que falaste há uns meses.", o:{
+    P:"“Está quase, só falta acertar uns pormenores.”",
+    A:"“Ainda não consegui pegar nele, tem sido uma loucura.”",
+    I:"“Deixei esse, agora estou numa coisa muito melhor.”",
+    C:"“Arranquei com força, mas depois parou.”"}},
+  {t:"Num dia em que não te apetece fazer nada:", o:{
+    P:"Fico a organizar e a planear, que parece trabalho mas não é.",
+    A:"Ocupo-me com o que os outros me pedem, porque assim pelo menos sou útil.",
+    I:"Procuro algo novo que me devolva o entusiasmo.",
+    C:"Não faço nada e espero que a vontade volte."}},
+  {t:"O que te custa mais num projeto?", o:{
+    P:"Começar, porque nunca sinto que está tudo preparado.",
+    A:"Encontrar tempo só para ele.",
+    I:"A parte do meio, quando a novidade passa.",
+    C:"Manter o ritmo quando a motivação desce."}},
+  {t:"Qual destas frases já disseste a ti próprio?", o:{
+    P:"“Ainda não é a altura certa.”",
+    A:"“Primeiro resolvo isto, depois trato do que é meu.”",
+    I:"“Esta é que é a ideia certa.”",
+    C:"“Na segunda-feira começo a sério.”"}},
+  {t:"Quando olhas para o último ano, o que vês?", o:{
+    P:"Muito planeamento e pouca coisa cá fora.",
+    A:"Que ajudei muita gente e cresci pouco.",
+    I:"Vários começos e nenhum resultado à altura.",
+    C:"Picos e quedas, e um resultado que nunca se mantém."}},
+  {t:"Imagina que daqui a um ano está tudo igual. O que te pesaria mais?", o:{
+    P:"Ter passado mais um ano a preparar em vez de agir.",
+    A:"Ter vivido mais um ano para os outros e não para os meus objetivos.",
+    I:"Ter mais uma gaveta de ideias e nenhuma a dar resultado.",
+    C:"Continuar a recomeçar do zero de três em três semanas."}},
   {t:"O que mais querias ter nos próximos meses?", peso:2, o:{
-    P:"Confiança para agir antes de me sentir pronto.",
-    A:"Firmeza para dizer não sem culpa.",
-    I:"Coragem para me mostrar e ocupar o meu espaço.",
-    C:"Paz com o meu caminho e foco no meu ritmo."}}
+    P:"Coragem para avançar antes de estar tudo perfeito.",
+    A:"Tempo e prioridade para o meu próprio crescimento.",
+    I:"Foco para levar uma coisa até ao fim.",
+    C:"Constância, mesmo nos dias sem vontade."}}
 ];
 const ORDEM = ["P","A","I","C"];
 
@@ -623,7 +607,7 @@ function desenhaPergunta(){
   $("btnVoltar").hidden = atual === 0;
   const inc = $("incentivo");
   inc.hidden = atual !== Math.floor(PERGUNTAS.length / 2);
-  inc.textContent = "Já vais a meio. Continua a ser honesto contigo.";
+  inc.textContent = "Já vais a meio, continua a responder com honestidade.";
   $("textoPergunta").textContent = p.t;
   $("notaPergunta").hidden = !p.peso;
   $("notaPergunta").textContent = "Escolhe a que mais te diz neste momento.";
@@ -658,7 +642,7 @@ function escolhe(cod, botao){
 function calcula(){
   const pts = {P:0,A:0,I:0,C:0};
   respostas.forEach((cod,i) => { if (cod) pts[cod] += PERGUNTAS[i].peso || 1; });
-  // Desempate: ganha o sabotador escolhido na resposta mais recente
+  // Desempate: ganha o padrão escolhido na resposta mais recente
   const ultima = cod => respostas.lastIndexOf(cod);
   const rank = ORDEM.slice().sort((a,b) => (pts[b]-pts[a]) || (ultima(b)-ultima(a)));
   return {pts, dom:rank[0], sec:rank[1], rank};
@@ -669,7 +653,7 @@ function envia(dados){
   if (!URL_APPS_SCRIPT) { console.info("[quiz] URL_APPS_SCRIPT vazio, envio ignorado:", dados); return; }
   const corpo = JSON.stringify(dados);
   // text/plain evita o preflight CORS; o Apps Script lê o JSON em e.postData.contents
-  if (dados.tipo === "checkout" && navigator.sendBeacon){
+  if (dados.tipo === "grupo" && navigator.sendBeacon){
     if (navigator.sendBeacon(URL_APPS_SCRIPT, new Blob([corpo], {type:"text/plain"}))) return;
   }
   fetch(URL_APPS_SCRIPT, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body:corpo})
@@ -706,7 +690,7 @@ $("form").addEventListener("submit", e => {
     pontos_P:resultado.pts.P, pontos_A:resultado.pts.A, pontos_I:resultado.pts.I, pontos_C:resultado.pts.C,
     ...UTM, aceita_comunicacoes: $("consent").checked ? "sim" : "não"
   });
-  pixel("Lead", {content_name:"Quiz sabotador", content_category:PERFIS[resultado.dom].nome});
+  pixel("Lead", {content_name:"Quiz padrão", content_category:PERFIS[resultado.dom].nome});
   mostra("analise");
   setTimeout(() => { desenhaResultado(); mostra("resultado"); observaReveal(); }, 2000);
 });
@@ -715,7 +699,7 @@ $("form").addEventListener("submit", e => {
 function desenhaResultado(){
   const {pts, dom, sec, rank} = resultado;
   const P = PERFIS[dom], S = PERFIS[sec];
-  // Percentagem de cada sabotador; arredondada para a soma dar sempre 100%
+  // Percentagem de cada padrão; arredondada para a soma dar sempre 100%
   const total = Object.values(pts).reduce((a, b) => a + b, 0) || 1;
   const pct = {};
   rank.forEach(c => pct[c] = Math.floor(pts[c] * 100 / total));
@@ -735,23 +719,30 @@ function desenhaResultado(){
   setTimeout(() => barras.querySelectorAll(".barra").forEach(b => b.querySelector("i").style.transform = "scaleX(" + b.dataset.largura + ")"), 350);
 
   const t = $("r-titulo"); t.textContent = "";
-  t.append(resultado.nome + ", o sabotador que mais te trava é");
-  const s = document.createElement("span"); s.className = "nome-perfil";
-  const b = document.createElement("b"); b.textContent = "O ";
-  s.append(b, P.artigo.slice(2)); t.appendChild(s);
+  t.append(resultado.nome + ", o padrão que mais te sabota é");
+  const sp = document.createElement("span"); sp.className = "nome-perfil";
+  const art = document.createElement("b"); art.textContent = P.grande[0];
+  sp.append(art, P.grande[1]); t.appendChild(sp);
   $("r-espelho").textContent = P.espelho;
 
   const cx = $("r-custos"); cx.innerHTML = "";
   P.custos.forEach(([area, txt]) => {
     const c = document.createElement("div"); c.className = "custo";
-    const sp = document.createElement("span"); sp.textContent = area;
+    const a = document.createElement("span"); a.textContent = area;
     const p = document.createElement("p"); p.textContent = txt;
-    c.append(sp, p); cx.appendChild(c);
+    c.append(a, p); cx.appendChild(c);
   });
   const ol = $("r-perguntas"); ol.innerHTML = "";
   P.perguntas.forEach(q => { const li = document.createElement("li"); li.textContent = q; ol.appendChild(li); });
+  const mu = $("r-mudar"); mu.innerHTML = "";
+  P.mudar.forEach((txt, i) => {
+    const li = document.createElement("li");
+    const n = document.createElement("span"); n.textContent = String(i + 1).padStart(2, "0");
+    const p = document.createElement("p"); p.textContent = txt;
+    li.append(n, p); mu.appendChild(li);
+  });
 
-  // Até 2 respostas dele que apontaram para o sabotador dominante (sem as 2 últimas, usadas na venda)
+  // Até 2 respostas que apontaram para o padrão dominante (sem as 2 últimas, usadas no convite)
   const ecos = respostas.slice(0, -2).map((c, i) => c === dom ? PERGUNTAS[i].o[c] : null).filter(Boolean);
   const ul = $("r-respostas"); ul.innerHTML = "";
   [ecos[0], ecos[ecos.length - 1]]
@@ -759,39 +750,27 @@ function desenhaResultado(){
     .forEach(tx => { const li = document.createElement("li"); li.textContent = tx.replace(/^“|”$/g, ""); ul.appendChild(li); });
   $("b-respostas").hidden = !ul.children.length;
   $("r-forca").textContent = P.forca;
-  $("r-secundario").textContent = "O sabotador " + S.de + " também aparece em ti, " + S.sec;
-  $("r-ponte").textContent = P.ponte;
+  $("r-secundario").textContent = S.art.charAt(0).toUpperCase() + S.art.slice(1) + " também aparece em ti, " + S.sec;
 
   const n = PERGUNTAS.length;
   const desejo = PERGUNTAS[n-1].o[respostas[n-1]] || "";
-  const medo = PERGUNTAS[n-2].o[respostas[n-2]] || "";
-  $("v-titulo").textContent = resultado.nome + ", este sabotador não tem de mandar na tua vida.";
+  $("v-titulo").textContent = resultado.nome + ", um padrão não se muda sozinho";
   $("v-desejo").textContent = desejo.replace(/\.$/, "");
-  $("v-medo").textContent = "“" + medo.replace(/\.$/, "") + "”";
 
-  let link;
-  if (LINK_CHECKOUT){
-    const url = new URL(LINK_CHECKOUT);
-    url.searchParams.set("perfil", P.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "-"));
-    Object.entries(UTM).forEach(([k,v]) => { if (v) url.searchParams.set(k, v); });
-    link = url.toString();
-  } else {
-    link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá Whelisson, fiz o teste e o meu sabotador é " + P.art + ". Quero saber mais sobre o curso de confiança.");
-    $("seguro").textContent = "Falas comigo diretamente pelo WhatsApp.";
-  }
-  document.querySelectorAll(".js-checkout").forEach(a => a.href = link);
+  const link = LINK_GRUPO || ("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá Whelisson! Fiz o teste e o meu é " + P.art + ". Quero entrar no grupo gratuito da comunidade."));
+  document.querySelectorAll(".js-grupo").forEach(a => a.href = link);
 }
 
-document.querySelectorAll(".js-checkout").forEach(a => a.addEventListener("click", () => {
-  envia({tipo:"checkout", id:leadId});
-  pixel("InitiateCheckout", {content_name:"Curso de confiança", content_category: resultado ? PERFIS[resultado.dom].nome : ""});
+document.querySelectorAll(".js-grupo").forEach(a => a.addEventListener("click", () => {
+  envia({tipo:"grupo", id:leadId});
+  pixel("Contact", {content_name:"Grupo gratuito", content_category: resultado ? PERFIS[resultado.dom].nome : ""});
 }));
 
 $("btnPartilhar").addEventListener("click", async () => {
-  const texto = "Fiz o teste e descobri o sabotador que mais me trava: " + PERFIS[resultado.dom].art + ". Qual é o teu?";
+  const texto = "Fiz o teste e descobri o padrão que me faz começar e parar: " + PERFIS[resultado.dom].art + ". Qual é o teu?";
   const link = location.origin + location.pathname;
   if (navigator.share){
-    try { await navigator.share({title:"Qual é o teu sabotador?", text:texto, url:link}); } catch(_){}
+    try { await navigator.share({title:"Qual é o teu padrão?", text:texto, url:link}); } catch(_){}
   } else {
     try { await navigator.clipboard.writeText(texto + " " + link); $("avisoCopia").textContent = "Link copiado, já podes colar onde quiseres."; }
     catch(_){ $("avisoCopia").textContent = texto + " " + link; }
@@ -808,12 +787,8 @@ function observaReveal(){
 }
 
 /* ---------- Arranque ---------- */
-$("nomeCurso").innerHTML = NOME_CURSO;
 $("bioAutor").textContent = BIO;
-if (PRECO) { $("preco").textContent = PRECO; $("preco").hidden = false; }
 $("ano").textContent = new Date().getFullYear();
-if (!O_QUE_VAIS_TREINAR.length) $("blocoViver").remove();
-else O_QUE_VAIS_TREINAR.forEach(txt => { const li = document.createElement("li"); li.textContent = txt; $("listaViver").appendChild(li); });
 
 $("btnComecar").addEventListener("click", () => { inicioQuiz = Date.now(); mostra("quiz"); desenhaPergunta(); });
 $("btnVoltar").addEventListener("click", () => { if (atual > 0){ atual--; desenhaPergunta(); } });
