@@ -133,17 +133,19 @@ p + p{margin-top:16px}
 .hero__credenciais{margin-top:clamp(18px,3.2vh,30px);font-size:.98rem;color:var(--texto-suave);max-width:none}
 .hero__frase{margin-top:clamp(22px,4.4vh,44px);font-size:clamp(1.1rem,1.6vw,1.45rem);font-style:italic;font-weight:500;color:var(--tinta);max-width:none}
 .hero__frase::before{content:"";display:block;width:70px;height:2px;margin-bottom:clamp(14px,2.8vh,28px);background:var(--roxo)}
-.hero__fundo{position:absolute;z-index:0;top:110px;right:4%;width:min(60%,900px);height:calc(100% - 110px);object-fit:cover;object-position:50% 0;
-  opacity:.2;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 32%,#000 70%,transparent 100%),linear-gradient(to bottom,#000 55%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 32%,#000 70%,transparent 100%),linear-gradient(to bottom,#000 55%,transparent 100%);mask-composite:intersect}
-.hero__figura{align-self:end;justify-self:stretch;display:flex;justify-content:flex-end;align-items:flex-end;height:100%}
+/* foto de fundo medida na referência (1672×941): cabeça com ~18% da altura do ecrã,
+   topo da imagem a ~11% e borda esquerda a ~40% da largura; dissolve à esquerda e em baixo */
+.hero__fundo{--h:min(100svh,980px);position:absolute;z-index:0;top:calc(var(--h) * .114);left:40.4%;
+  height:calc(var(--h) * 1.06);width:auto;max-width:none;opacity:.2;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 50%,transparent 82%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 30%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 50%,transparent 82%);mask-composite:intersect}
+.hero__figura{align-self:end;justify-self:stretch;display:flex;justify-content:flex-end;align-items:flex-end;height:100%;margin-right:-1.6%}
 .hero__figura img{flex:none;width:auto;max-width:none;height:calc(min(100svh,980px) - 110px);filter:drop-shadow(0 24px 38px rgba(11,11,11,.18))}
 @media (max-width:1000px){
   .hero{padding-top:84px}
   .hero .split{grid-template-columns:1fr}
   .hero__texto{padding:40px 0 20px}
-  .hero__fundo{top:auto;bottom:0;right:0;width:100%;height:58%;opacity:.2}
+  .hero__fundo{top:auto;bottom:0;left:auto;right:0;width:100%;height:58%;object-fit:cover;object-position:50% 0;opacity:.2}
   .hero__figura{justify-self:center;height:auto}
   .hero__figura{justify-content:center}
   .hero__figura img{width:min(92vw,460px);height:auto}
@@ -303,3 +305,68 @@ p + p{margin-top:16px}
   .js .abre::before{clip-path:none}
   .js .manifesto .pal{color:var(--tinta)}
 }
+
+/* ---------- 01 · O padrão: ciclo que se desenha (efeito usado só aqui) ---------- */
+.destaque{margin-top:30px;font-weight:700;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.3;letter-spacing:-.015em;color:var(--tinta);max-width:22ch}
+.destaque em{font-style:normal;color:var(--roxo)}
+.ciclo{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:center}
+.ciclo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ciclo__base{fill:none;stroke:var(--linha);stroke-width:2}
+.ciclo__traco{fill:none;stroke:var(--roxo);stroke-width:3;stroke-linecap:round;stroke-dasharray:1069;stroke-dashoffset:1069;transition:stroke-dashoffset 2.4s var(--ease) .2s}
+.ciclo.in .ciclo__traco{stroke-dashoffset:0}
+.no{position:absolute;width:36%;font-weight:600;font-size:clamp(.92rem,1.2vw,1.05rem);line-height:1.35;color:var(--tinta)}
+.no b{display:block;margin-bottom:4px;font-size:.76rem;letter-spacing:.18em;color:var(--roxo)}
+.no::before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--roxo);box-shadow:0 0 0 6px var(--papel);transform:scale(0);transition:transform .5s var(--ease) var(--d,0s)}
+.ciclo.in .no::before{transform:scale(1)}
+.js .ciclo .no{opacity:0;transition:opacity .6s var(--ease) var(--d,0s)}
+.js .ciclo.in .no{opacity:1}
+.no--1{--d:.3s;left:50%;top:7.5%;transform:translateX(-50%);text-align:center;padding-top:26px}
+.no--1::before{left:calc(50% - 8px);top:-8px}
+.no--2{--d:.9s;left:92.5%;top:50%;transform:translate(-100%,-50%);text-align:right;padding-right:28px}
+.no--2::before{right:-8px;top:calc(50% - 8px)}
+.no--3{--d:1.5s;left:50%;top:92.5%;transform:translate(-50%,-100%);text-align:center;padding-bottom:26px}
+.no--3::before{left:calc(50% - 8px);bottom:-8px}
+.no--4{--d:2.1s;left:7.5%;top:50%;transform:translateY(-50%);padding-left:28px}
+.no--4::before{left:-8px;top:calc(50% - 8px)}
+/* a lista só aparece no telemóvel (e para leitores de ecrã, porque o ciclo é decorativo) */
+.ciclo-lista{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:620px){
+  .ciclo{display:none}
+  .ciclo-lista{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+}
+
+/* ---------- 03 · Quem sou ---------- */
+.split--meio{grid-template-columns:1fr 1fr}
+@media (max-width:1000px){.split--meio{grid-template-columns:1fr}}
+#sobre .factos{margin-top:34px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+@media (max-width:520px){#sobre .factos{grid-template-columns:1fr 1fr}#sobre .factos div:nth-child(3){padding-left:0;border-left:0}}
+
+/* ---------- 04 · O método: cinco colunas ---------- */
+.pilares{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--roxo)}
+.pilares li{padding:30px 22px 8px 0;border-right:1px solid var(--linha)}
+.pilares li + li{padding-left:22px}
+.pilares li:last-child{border-right:0}
+.pilar__n{display:block;font:700 clamp(2.2rem,3.4vw,3.2rem)/1 var(--f);letter-spacing:-.03em;color:var(--roxo)}
+.pilares h3{margin-top:20px}
+.pilares p{margin-top:10px;font-size:.96rem;color:var(--texto-suave)}
+@media (max-width:1000px){
+  .pilares{grid-template-columns:1fr}
+  .pilares li,.pilares li + li{display:grid;grid-template-columns:72px 1fr;column-gap:12px;padding:24px 0;border-right:0;border-bottom:1px solid var(--linha)}
+  .pilar__n{grid-row:span 2;font-size:2rem}
+  .pilares h3{margin-top:0}
+}
+
+/* ---------- Fecho em roxo (único bloco de cor chapada da página) ---------- */
+.fecho--roxo{background:var(--roxo);color:rgba(255,255,255,.85)}
+.fecho--roxo h2{color:#fff}
+.fecho--roxo h2 em{font-style:normal;color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
+.fecho--roxo .eyebrow{color:#fff}
+.fecho--roxo .btn{background:#fff;color:var(--roxo);border-color:#fff}
+.fecho--roxo .btn::before{background:var(--tinta)}
+.fecho--roxo .btn:hover{color:#fff;border-color:var(--tinta)}
+.fecho--roxo .micro{color:rgba(255,255,255,.82)}
+.fecho--roxo .micro::before{background:#fff}
+.fecho--roxo :focus-visible{outline-color:#fff}
+
+/* ---------- Portas: números maiores ---------- */
+.porta__n{font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.02em}
