@@ -1,0 +1,283 @@
+/* ============================================================
+   whelissonsantos.com · estilos partilhados (início, Balneário, boas-vindas)
+   Identidade: preto quase puro + roxo oficial #8E0890 (06/12/2026)
+   Papéis: papel (claro dominante) · nevoa (claro alternado)
+           tinta (escuro profundo) · roxo (brilho, nunca massa)
+   ============================================================ */
+:root{
+  --papel:#F6F5F7;
+  --nevoa:#ECEAEE;
+  --branco:#FFFFFF;
+  --tinta:#0B0B0B;          /* blocos escuros, botão primário */
+  --tinta-2:#151216;
+  --texto:#1C1A1E;
+  --texto-suave:#57535B;    /* 7.2:1 sobre papel */
+  --roxo:#8E0890;           /* roxo oficial: 13.9:1 sobre papel, eyebrows, em, números */
+  --roxo-claro:#D25AE0;     /* roxo sobre fundo escuro: 4.8:1 sobre tinta */
+  --linha:rgba(11,11,11,.14);
+  --linha-escura:rgba(255,255,255,.14);
+
+  --f:'Montserrat', system-ui, sans-serif;
+
+  --sec:clamp(76px,10vw,136px);
+  --max:1280px;
+  --pad:clamp(20px,5vw,64px);
+  --gap-col:clamp(40px,6vw,90px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.7 var(--f);color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased}
+@media (max-width:620px){body{font-size:16px}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--roxo);color:#fff}
+:focus-visible{outline:2px solid var(--roxo);outline-offset:3px}
+.sec--escura :focus-visible,.hero--escuro :focus-visible{outline-color:var(--roxo-claro)}
+.saltar{position:absolute;left:-9999px;top:8px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;z-index:99}
+.saltar:focus{left:8px}
+
+/* ---------- Tipografia (uma só sans: Montserrat, como no resto da marca) ---------- */
+h1,h2,h3{font-family:var(--f);font-weight:600;color:var(--tinta);text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.6vw,5.2rem);line-height:1.04;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.025em;max-width:18ch}
+h3{font-size:clamp(1.2rem,1.8vw,1.6rem);line-height:1.25;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--roxo)}
+p{max-width:60ch;text-wrap:pretty}
+.lead{font-size:clamp(1.05rem,1.2vw,1.2rem);color:var(--texto-suave)}
+/* line-height 1.6: se o eyebrow partir em 2 linhas no telemóvel, as linhas não colam */
+.eyebrow{display:flex;align-items:flex-start;gap:12px;font:700 .76rem/1.6 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--roxo)}
+.eyebrow::before{content:"";flex:none;width:28px;height:1px;margin-top:.8em;background:currentColor;opacity:.7}
+@media (max-width:520px){.eyebrow{letter-spacing:.16em}}
+.eyebrow + h2,.eyebrow + h1{margin-top:20px}
+h2 + p,h2 + .lead,h1 + .lead{margin-top:22px}
+p + p{margin-top:16px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:var(--sec) 0}
+.sec--nevoa{background:var(--nevoa)}
+.sec--escura{background:var(--tinta);color:rgba(255,255,255,.76)}
+.sec--escura h2,.sec--escura h3{color:#fff}
+.sec--escura h2 em,.sec--escura h3 em{color:var(--roxo-claro)}
+.sec--escura .eyebrow{color:var(--roxo-claro)}
+.sec--escura .lead{color:rgba(255,255,255,.7)}
+.sec-cab{max-width:820px;margin-bottom:clamp(44px,6vw,72px)}
+.split{display:grid;grid-template-columns:1.06fr .94fr;gap:var(--gap-col);align-items:center}
+.split--inv{grid-template-columns:.9fr 1.1fr}
+@media (max-width:1000px){.split,.split--inv{grid-template-columns:1fr}}
+
+/* ---------- Botões ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;overflow:hidden;isolation:isolate;
+  padding:16px 30px;border-radius:999px;border:1px solid var(--tinta);
+  font:600 14px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  background:var(--tinta);color:#fff;transition:color .38s var(--ease),border-color .38s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--roxo);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:hover{border-color:var(--roxo)}
+.btn .seta{transition:transform .3s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+.btn--linha{background:transparent;color:var(--tinta)}
+.btn--linha:hover{color:#fff}
+.sec--escura .btn,.hero--escuro .btn{background:#fff;color:var(--tinta);border-color:#fff}
+.sec--escura .btn:hover,.hero--escuro .btn:hover{color:#fff;border-color:var(--roxo)}
+.btn--largo{width:100%;justify-content:center}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .3s}
+.link:hover{color:var(--roxo)}
+.sec--escura .link:hover,.hero--escuro .link:hover{color:var(--roxo-claro)}
+.micro{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.88rem;color:var(--texto-suave)}
+.micro::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--roxo)}
+.sec--escura .micro,.hero--escuro .micro{color:rgba(255,255,255,.62)}
+.sec--escura .micro::before,.hero--escuro .micro::before{background:var(--roxo-claro)}
+
+/* ---------- Header fixo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
+.topo__logo{display:flex;flex-direction:column;text-decoration:none;color:var(--tinta);line-height:1.1;transition:transform .35s var(--ease);transform-origin:left center}
+.topo__logo strong{font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.topo__logo span{font-size:.62rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--roxo)}
+.topo__nav{display:flex;gap:28px;list-style:none}
+.topo__nav a{font-size:.86rem;font-weight:500;text-decoration:none;color:var(--texto);transition:color .3s}
+.topo__nav a:hover{color:var(--roxo)}
+.topo.rolado{background:rgba(246,245,247,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+.topo.rolado .topo__logo{transform:scale(.92)}
+.topo .btn{padding:12px 22px;font-size:12px}
+@media (max-width:960px){.topo__nav{display:none}}
+@media (max-width:420px){.topo .btn{padding:11px 16px;font-size:11px;letter-spacing:.05em}}
+/* header sobre hero escuro (página do Balneário) */
+.topo--claro .topo__logo,.topo--claro .topo__nav a{color:#fff}
+.topo--claro .topo__logo span{color:var(--roxo-claro)}
+.topo--claro .btn{background:#fff;color:var(--tinta);border-color:#fff}
+.topo--claro .btn:hover{color:#fff}
+.topo--claro.rolado{background:rgba(11,11,11,.9);box-shadow:0 1px 0 var(--linha-escura)}
+
+/* ---------- Hero (início): split com figura recortada ---------- */
+.hero{min-height:min(100svh,940px);display:flex;align-items:flex-end;padding:120px 0 0;background:var(--papel);overflow:hidden}
+.hero .split{grid-template-columns:1.05fr .95fr;align-items:end;width:100%}
+.hero__texto{padding-bottom:clamp(56px,8vw,104px)}
+.hero .lead{max-width:38ch}
+.hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px}
+/* figura assente na base, com um disco roxo chapado atrás (sem glow nem gradiente) */
+.hero__figura{position:relative;align-self:end;justify-self:center;width:min(100%,560px)}
+.hero__figura::before{content:"";position:absolute;left:50%;bottom:8%;width:86%;aspect-ratio:1;border-radius:50%;background:var(--roxo);transform:translateX(-50%)}
+.hero__figura img{position:relative;filter:drop-shadow(0 24px 38px rgba(11,11,11,.22))}
+@media (max-width:1000px){
+  .hero .split{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .hero__texto{padding-bottom:28px}
+  .hero__figura{width:min(86%,440px)}
+}
+.factos{display:flex;flex-wrap:wrap;gap:18px 0;margin-top:44px;border-top:1px solid var(--linha);padding-top:22px}
+.factos div{padding:0 24px;border-left:1px solid var(--linha)}
+.factos div:first-child{padding-left:0;border-left:0}
+.factos strong{display:block;font-weight:700;font-size:clamp(1.2rem,1.8vw,1.55rem);line-height:1.15;color:var(--tinta);letter-spacing:-.01em}
+.factos span{font-size:.84rem;color:var(--texto-suave)}
+.hero--escuro .factos,.sec--escura .factos{border-color:var(--linha-escura)}
+.hero--escuro .factos div,.sec--escura .factos div{border-color:var(--linha-escura)}
+.hero--escuro .factos strong,.sec--escura .factos strong{color:#fff}
+.hero--escuro .factos span,.sec--escura .factos span{color:rgba(255,255,255,.62)}
+@media (max-width:520px){.factos div{padding:0 16px}}
+
+/* ---------- Faixa corrida ---------- */
+.faixa{background:var(--tinta);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.faixa__trilho{display:inline-flex;gap:40px;animation:correr 42s linear infinite;font:700 1rem/1 var(--f);letter-spacing:.2em;text-transform:uppercase}
+.faixa__trilho span::after{content:"";display:inline-block;width:8px;height:8px;margin-left:40px;border-radius:50%;background:var(--roxo-claro);vertical-align:middle}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+/* ---------- Manifesto: palavras ganham cor com o scroll (efeito usado só aqui) ---------- */
+.manifesto{font-weight:600;font-size:clamp(1.6rem,3.2vw,2.7rem);line-height:1.25;letter-spacing:-.02em;max-width:26ch;color:var(--tinta)}
+.js .manifesto .pal{color:rgba(11,11,11,.18);transition:color .5s var(--ease)}
+.js .manifesto .pal.acesa{color:var(--tinta)}
+.js .manifesto .pal.acesa.forte{color:var(--roxo)}
+
+/* ---------- Lista editorial (filetes + numeração) ---------- */
+.lista{list-style:none;border-top:1px solid var(--linha);counter-reset:n}
+.lista > li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:28px 0;border-bottom:1px solid var(--linha);counter-increment:n}
+.lista > li::before{content:counter(n,decimal-leading-zero);font:700 1.25rem/1.3 var(--f);color:var(--roxo)}
+.lista h3 + p{margin-top:8px;color:var(--texto-suave)}
+.sec--escura .lista,.sec--escura .lista > li{border-color:var(--linha-escura)}
+.sec--escura .lista > li::before{color:var(--roxo-claro)}
+.sec--escura .lista p{color:rgba(255,255,255,.76)}
+@media (max-width:620px){.lista > li{grid-template-columns:48px 1fr}}
+
+/* ---------- Portas (início): 3 caminhos em linhas com filete ---------- */
+.portas{list-style:none;border-top:1px solid var(--linha)}
+.porta{display:grid;grid-template-columns:72px 1.1fr 1fr auto;gap:20px 32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--linha)}
+.porta__n{font:700 1.25rem/1 var(--f);color:var(--roxo)}
+.porta__tag{display:block;margin-top:8px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-suave)}
+.porta p{color:var(--texto-suave)}
+@media (max-width:1000px){
+  .porta{grid-template-columns:48px 1fr}
+  .porta p,.porta .btn,.porta .link{grid-column:2}
+  .porta .btn{justify-self:start}
+}
+
+/* ---------- Secção escura que abre em círculo (efeito usado só aqui) ---------- */
+.abre{position:relative;isolation:isolate}
+/* o fundo escuro é uma camada própria: a secção observada nunca fica recortada (o IntersectionObserver continua a vê-la) */
+.js .abre{background:transparent}
+.js .abre::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinta);clip-path:circle(0% at 50% 50%);transition:clip-path 1.2s var(--ease)}
+.js .abre.in::before{clip-path:circle(75% at 50% 50%)}
+.marca{display:flex;align-items:center;gap:20px}
+.marca img{width:clamp(76px,9vw,112px);height:auto}
+.marca strong{display:block;color:#fff;font-weight:600;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:.24em;text-transform:uppercase;line-height:1.1}
+.marca span{display:block;margin-top:8px;font-size:.72rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ---------- Sobre: moldura deslocada atrás do retrato (efeito usado só aqui) ---------- */
+.retratos{position:relative;display:grid;grid-template-columns:1fr .8fr;gap:18px;align-items:end}
+.retrato{position:relative}
+.retrato::before{content:"";position:absolute;inset:0 0 34px 0;border:2px solid var(--roxo);border-radius:8px;transform:translate(14px,14px);transition:transform .9s var(--ease) .2s}
+.js .retrato.rv:not(.in)::before{transform:translate(0,0)}
+.retrato img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.retrato--b img{aspect-ratio:1}
+.retrato figcaption{position:relative;margin-top:12px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.citacao{margin-top:32px;padding-left:22px;border-left:2px solid var(--roxo);font-weight:600;font-size:1.15rem;line-height:1.45;color:var(--tinta);max-width:40ch}
+
+/* ---------- Timeline que se desenha (página do Balneário, usada só aqui) ---------- */
+.linha-tempo{position:relative;list-style:none;padding-left:40px}
+.linha-tempo::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--linha)}
+.linha-tempo::after{content:"";position:absolute;left:7px;top:6px;width:2px;height:calc(var(--p,0) * (100% - 12px));background:var(--roxo)}
+.linha-tempo li{position:relative;padding:0 0 34px}
+.linha-tempo li:last-child{padding-bottom:0}
+.linha-tempo li::before{content:"";position:absolute;left:-40px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--papel);border:2px solid var(--roxo)}
+.linha-tempo .quando{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--roxo)}
+.linha-tempo h3{margin-top:6px}
+.linha-tempo p{margin-top:6px;color:var(--texto-suave)}
+
+/* ---------- Semana (Balneário): 4 colunas com filete ---------- */
+.semana{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linha-escura)}
+.semana > div{padding:28px 24px 8px 0;border-right:1px solid var(--linha-escura)}
+.semana > div + div{padding-left:24px}
+.semana > div:last-child{border-right:0}
+.semana .dia{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--roxo-claro)}
+.semana h3{margin-top:10px;font-size:1.2rem}
+.semana p{margin-top:8px;font-size:.95rem}
+@media (max-width:1000px){
+  .semana{grid-template-columns:1fr 1fr}
+  .semana > div{border-bottom:1px solid var(--linha-escura)}
+  .semana > div:nth-child(2n){border-right:0}
+  .semana > div:nth-child(3){padding-left:0}
+}
+@media (max-width:560px){
+  .semana{grid-template-columns:1fr}
+  .semana > div,.semana > div + div{padding:24px 0;border-right:0}
+}
+
+/* ---------- Cartão-bilhete (oferta) ---------- */
+.bilhete{background:var(--branco);border:1px solid var(--linha);border-radius:22px;overflow:hidden;max-width:520px;box-shadow:0 30px 60px -40px rgba(11,11,11,.35)}
+.bilhete__corpo{padding:clamp(26px,4vw,40px)}
+.bilhete__nome{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo)}
+.bilhete__preco{margin-top:14px;font-weight:700;font-size:clamp(2.8rem,6vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--tinta)}
+.bilhete__preco small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--texto-suave)}
+.inclui{list-style:none;margin-top:26px;border-top:1px solid var(--linha)}
+.inclui li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:.96rem}
+.inclui svg{width:18px;height:18px;margin-top:4px;fill:none;stroke:var(--roxo);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bilhete__talao{position:relative;padding:22px clamp(26px,4vw,40px) 26px;border-top:2px dashed var(--linha);background:var(--papel)}
+.bilhete__talao::before,.bilhete__talao::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--nevoa)}
+.bilhete__talao::before{left:-13px}
+.bilhete__talao::after{right:-13px}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none;font-weight:600;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.35;color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--linha);border-radius:50%;font:300 1.3rem/1 var(--f);transition:transform .35s var(--ease),background .35s,color .35s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--tinta);color:#fff}
+.faq details p{padding:0 0 24px;color:var(--texto-suave)}
+
+/* ---------- CTA final + rodapé ---------- */
+.fecho h2{max-width:20ch}
+.fecho .btn{margin-top:34px}
+.rodape{background:var(--tinta);color:rgba(255,255,255,.62);padding:64px 0 32px;font-size:.9rem;border-top:1px solid var(--linha-escura)}
+.rodape a{color:#fff;text-decoration:none}
+.rodape__grelha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.rodape__nome strong{display:block;color:#fff;font-size:1.1rem;font-weight:700}
+.rodape__nome span{font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--roxo-claro)}
+.rodape__links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.rodape__links li{display:flex;align-items:center;gap:12px}
+.ico-l{width:22px;height:22px;flex:none;fill:none;stroke:var(--roxo-claro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rodape__links a:hover{text-decoration:underline;text-underline-offset:3px}
+.rodape__lr svg{height:32px;width:auto;display:block}
+/* crédito obrigatório: clicável para o Instagram do Grupo Cado, nome em destaque */
+.rodape a.credito{color:inherit;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
+.credito strong{color:var(--roxo-claro);font-weight:600}
+.credito:hover strong{text-decoration:underline;text-underline-offset:3px}
+.rodape__base{margin-top:40px;padding-top:20px;border-top:1px solid var(--linha-escura);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- CTA fixo mobile ---------- */
+.cta-fixo{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;display:none;justify-content:center;transform:translateY(140%);transition:transform .45s var(--ease)}
+.cta-fixo .btn{width:100%;justify-content:center;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.cta-fixo.on{transform:none}
+@media (max-width:860px){.cta-fixo{display:flex}}
+
+/* ---------- Reveal ---------- */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .js .abre::before{clip-path:none}
+  .js .manifesto .pal{color:var(--tinta)}
+}

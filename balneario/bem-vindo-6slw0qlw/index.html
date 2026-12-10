@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página de boas-vindas depois do pagamento na Stripe: fora do Google e sem links a apontar para aqui -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Bem-vindo ao Balneário · Whelisson Santos</title>
+<meta name="theme-color" content="#0B0B0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+.boas{min-height:100svh;display:flex;align-items:center;padding:clamp(48px,8vw,96px) 0;background:var(--tinta);color:rgba(255,255,255,.76)}
+.boas .marca{margin-bottom:clamp(36px,5vw,56px)}
+.boas h1{color:#fff;font-size:clamp(2.3rem,5vw,4.2rem)}
+.boas h1 em{color:var(--roxo-claro)}
+.boas .eyebrow{color:var(--roxo-claro)}
+.boas .lead{color:rgba(255,255,255,.72)}
+.passos{list-style:none;margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--linha-escura);counter-reset:n;max-width:760px}
+.passos li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:28px 0;border-bottom:1px solid var(--linha-escura);counter-increment:n}
+.passos li::before{content:counter(n,decimal-leading-zero);font:700 1.2rem/1.4 var(--f);color:var(--roxo-claro)}
+.passos h2{font-size:clamp(1.2rem,2vw,1.5rem);color:#fff;max-width:none}
+.passos p{margin-top:8px}
+.passos .btn{margin-top:20px;background:#fff;color:var(--tinta);border-color:#fff}
+.passos .btn:hover{color:#fff;border-color:var(--roxo)}
+.boas .link:hover{color:var(--roxo-claro)}
+.nota{margin-top:36px;padding-left:18px;border-left:2px solid var(--roxo-claro);color:rgba(255,255,255,.72);font-size:.95rem}
+</style>
+</head>
+<body>
+<main class="boas" id="conteudo">
+  <div class="wrap">
+    <div class="marca">
+      <img src="../../assets/img/balneario-b.webp" alt="" width="300" height="293">
+      <div><strong>O Balneário</strong><span>Whelisson Santos</span></div>
+    </div>
+    <p class="eyebrow">Pagamento concluído</p>
+    <h1>Bem-vindo à <em>equipa</em></h1>
+    <p class="lead">A partir de agora, a tua terça tem encontro marcado. Faz estes três passos para começares já esta semana.</p>
+
+    <ol class="passos">
+      <li>
+        <div>
+          <h2>Entra no grupo do Balneário</h2>
+          <p>É lá que partilhamos o link do encontro, o resumo da semana e os desafios. O teu pedido de entrada é aprovado assim que confirmarmos o pagamento.</p>
+          <a class="btn" data-grupo href="#" rel="noopener noreferrer">Entrar no grupo <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h2>Apresenta-te à equipa</h2>
+          <p>Diz no grupo como te chamas, o que fazes e o que queres conquistar nos próximos meses.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h2>Terça, às 21h de Portugal</h2>
+          <p>O encontro é no Zoom e dura até 60 minutos. Se não puderes estar, o replay fica disponível durante 15 dias.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="nota">Entraste na semana do desafio? Tens uma conversa de padrão de 30 minutos incluída no primeiro mês. Manda-me mensagem no <a class="link" href="https://ig.me/m/whelissonsantos" target="_blank" rel="noopener">Instagram</a> para marcarmos.</p>
+  </div>
+</main>
+
+<script src="grupo.js"></script>
+</body>
+</html>

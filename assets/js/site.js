@@ -1,0 +1,62 @@
+/* whelissonsantos.com · comportamento partilhado (sem bibliotecas) */
+document.documentElement.classList.add('js');
+
+const ano = document.getElementById('ano');
+if (ano) ano.textContent = new Date().getFullYear();
+
+/* Header: ganha fundo após 24px */
+const topo = document.getElementById('topo');
+if (topo){
+  const onScroll = () => topo.classList.toggle('rolado', scrollY > 24);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+}
+
+/* Reveal (+ secção que abre em círculo) */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv, .abre').forEach(el => io.observe(el));
+
+/* Manifesto: as palavras acendem à medida que o texto sobe no ecrã */
+const manifesto = document.querySelector('.manifesto');
+if (manifesto){
+  const fortes = (manifesto.dataset.fortes || '').split('|').filter(Boolean);
+  const texto = manifesto.textContent.trim();
+  manifesto.setAttribute('aria-label', texto);
+  manifesto.innerHTML = texto.split(/\s+/).map(p => {
+    const limpa = p.replace(/[.,]/g,'');
+    return `<span class="pal${fortes.includes(limpa) ? ' forte' : ''}" aria-hidden="true">${p}</span>`;
+  }).join(' ');
+  const pals = [...manifesto.querySelectorAll('.pal')];
+  const acender = () => {
+    const r = manifesto.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
+    const n = Math.round(p * pals.length);
+    pals.forEach((s, i) => s.classList.toggle('acesa', i < n));
+  };
+  addEventListener('scroll', acender, {passive:true}); acender();
+}
+
+/* Timeline que se desenha com o scroll */
+const tl = document.querySelector('.linha-tempo');
+if (tl){
+  const desenhar = () => {
+    const r = tl.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height));
+    tl.style.setProperty('--p', p.toFixed(3));
+  };
+  addEventListener('scroll', desenhar, {passive:true}); desenhar();
+}
+
+/* CTA fixo mobile: aparece depois do hero, some no fecho e no rodapé */
+const cta = document.getElementById('ctaFixo');
+const hero = document.querySelector('.hero');
+if (cta && hero){
+  const fim = [document.getElementById('fecho'), document.querySelector('.rodape')];
+  let passouHero = false, noFim = false;
+  const upd = () => cta.classList.toggle('on', passouHero && !noFim);
+  new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; upd(); }).observe(hero);
+  const vis = new Set();
+  const ioFim = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); noFim = vis.size > 0; upd(); });
+  fim.forEach(el => el && ioFim.observe(el));
+}

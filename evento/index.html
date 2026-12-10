@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Saber Não Basta | Whelisson Santos</title>
+<meta name="description" content="Tu sabes o que tens de fazer para crescer. Descobre porque não fazes. 5 de dezembro, Linda-a-Velha.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saber Não Basta | Whelisson Santos">
+<meta property="og:description" content="Tu sabes o que tens de fazer para crescer. Descobre porque não fazes. 5 de dezembro, Linda-a-Velha.">
+<meta property="og:image" content="https://whelissonsantos.com/assets/img/og.jpg">
+<meta property="og:url" content="https://whelissonsantos.com/evento/">
+<link rel="canonical" href="https://whelissonsantos.com/evento/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../assets/img/hero.webp">
+<style>
+/* ============================================================
+   TOKENS: identidade do post do evento (preto + laranja)
+   ============================================================ */
+:root{
+  --preto:#0B0B0B;          /* fundo dominante */
+  --grafite:#141414;        /* secções alternadas */
+  --laranja:#FF7A00;        /* destaque; 8,1:1 sobre #0B0B0B */
+  --queimado:#E05A00;       /* só em gradientes */
+  --branco:#FFFFFF;
+  --cinza:#BDBDBD;          /* texto secundário; 10,6:1 sobre #0B0B0B */
+  --linha:rgba(255,255,255,.12);
+
+  --f:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --sec:clamp(72px,9vw,124px);
+  --max:1200px;
+  --pad:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 var(--f);color:var(--branco);background:var(--preto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (max-width:620px){body{font-size:16px}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--laranja);color:var(--preto)}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:3px}
+.saltar{position:absolute;left:-9999px;top:8px;background:var(--laranja);color:var(--preto);padding:10px 16px;border-radius:8px;z-index:99;font-weight:700}
+.saltar:focus{left:8px}
+
+/* ---------- Tipografia ---------- */
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,5.2vw,3.6rem);max-width:18ch}
+p{max-width:60ch;text-wrap:pretty}
+.cinza{color:var(--cinza)}
+.laranja{color:var(--laranja)}
+.eyebrow{font:700 .74rem/1.4 var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--laranja)}
+.eyebrow + h2{margin-top:20px}
+.filete{display:block;width:clamp(120px,40%,360px);height:2px;border:0;
+  background:linear-gradient(90deg,transparent,var(--laranja) 18%,var(--queimado) 82%,transparent)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:var(--sec) 0;position:relative}
+/* grafite entra e sai em gradiente: sem cortes secos entre secções */
+.sec--grafite{background:linear-gradient(180deg,var(--preto) 0,var(--grafite) 140px,var(--grafite) calc(100% - 140px),var(--preto) 100%)}
+.duas{display:grid;grid-template-columns:1fr;gap:clamp(36px,5vw,88px)}
+@media (min-width:920px){.duas{grid-template-columns:.9fr 1.1fr;align-items:start}.duas .fixa{position:sticky;top:110px}}
+.sub{margin-top:22px;color:var(--cinza);font-size:clamp(1rem,1.3vw,1.12rem);max-width:42ch}
+.sec-cab{margin-bottom:clamp(40px,6vw,72px)}
+
+/* ---------- Botões: laranja, cantos ligeiramente arredondados, grandes ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:18px 34px;border-radius:8px;
+  background:var(--laranja);color:var(--preto);font:800 1rem/1.2 var(--f);letter-spacing:.02em;text-decoration:none;text-align:center;
+  background-image:linear-gradient(90deg,var(--queimado),var(--queimado));background-size:0 100%;background-repeat:no-repeat;
+  transition:background-size .4s var(--ease),transform .2s var(--ease),box-shadow .3s}
+.btn:hover{background-size:100% 100%}
+.btn:active{transform:translateY(1px)}
+.btn--largo{width:100%;max-width:440px}
+
+/* ---------- Topo fixo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.topo__nome{font:800 .82rem/1 var(--f);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.topo .btn{min-height:44px;padding:12px 20px;font-size:.85rem}
+.topo.rolado{background:rgba(11,11,11,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+@media (max-width:860px){.topo .btn{display:none}}
+
+/* ---------- Brilhos laranja difusos (como no post) ---------- */
+.brilho{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.brilho::before,.brilho::after{content:"";position:absolute;width:min(130vw,1100px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,122,0,.22),rgba(224,90,0,.08) 55%,transparent)}
+.brilho::before{left:max(-65vw,-550px);bottom:max(-65vw,-550px)}
+.brilho::after{right:max(-65vw,-550px);bottom:max(-70vw,-600px)}
+.sec > .wrap,.hero > .wrap{position:relative;z-index:1}
+
+/* ---------- 1. Hero (réplica da composição do banner) ---------- */
+.hero{position:relative;min-height:100svh;padding:72px 0 clamp(40px,5vw,64px);overflow:hidden;text-align:center;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:radial-gradient(70% 55% at 50% 30%,#2a1a10 0%,transparent 70%),var(--preto)}
+/* bandeira (esquerda) e ponte (direita), tiradas do banner, a fundir no preto */
+.hero__lado{position:absolute;top:0;z-index:0;pointer-events:none;background-size:cover;background-repeat:no-repeat}
+.hero__lado--e{left:0;width:40%;height:66%;background-image:url(../assets/img/bandeira.webp);background-position:right top;
+  -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent),linear-gradient(#000 55%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 45%,transparent),linear-gradient(#000 55%,transparent);mask-composite:intersect}
+.hero__lado--d{right:0;width:50%;height:70%;background-image:url(../assets/img/ponte.webp);background-position:left top;
+  -webkit-mask-image:linear-gradient(270deg,#000 55%,transparent),linear-gradient(#000 55%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(270deg,#000 55%,transparent),linear-gradient(#000 55%,transparent);mask-composite:intersect}
+/* arcos de luz laranja nos cantos de baixo */
+.hero__arco{position:absolute;pointer-events:none;z-index:0;border-radius:50%;border:3px solid transparent;
+  border-top-color:rgba(255,122,0,.9);filter:blur(2px) drop-shadow(0 0 22px rgba(255,122,0,.6))}
+.hero__arco--e{width:120vw;max-width:1400px;aspect-ratio:1;left:-100%;top:78%;transform:rotate(40deg)}
+.hero__arco--d{width:120vw;max-width:1400px;aspect-ratio:1;right:-100%;top:82%;transform:rotate(-40deg)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.hero__figura{position:relative;width:min(88vw,430px);margin:0 auto}
+.hero__figura img{width:100%;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.hero h1{position:relative;margin-top:-9%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;
+  font-size:clamp(2.5rem,11.5vw,5.5rem);text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.hero h1 span{display:block}
+.hero .filete{margin:16px auto 0;width:min(56%,620px);height:3px;border-radius:3px}
+.hero__sub{margin:18px auto 0;font-size:clamp(1rem,1.5vw,1.3rem);font-weight:500;line-height:1.45;max-width:52ch}
+.hero__com{margin:10px auto 0;font-size:.92rem;max-width:56ch}
+.hero__dados{display:flex;flex-direction:column;align-items:center;margin-top:22px;font-weight:700;font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.3}
+.hero__dados > div{padding:10px 0}
+.hero__dados > div + div{border-top:2px solid var(--laranja);border-image:linear-gradient(90deg,transparent 35%,var(--laranja) 35% 65%,transparent 65%) 1}
+.hero__dados small{display:block;font-weight:500;font-size:.72em;color:var(--cinza)}
+.hero .btn{margin-top:24px}
+@media (max-width:759px){
+  .hero__lado--e{width:60%;height:46%;opacity:.8}
+  .hero__lado--d{width:60%;height:42%;opacity:.8}
+}
+@media (min-width:760px){
+  /* proporções do banner: figura ~1/3 da largura, título ~2/3 */
+  .hero__figura{width:min(34vw,46svh,640px)}
+  .hero h1{margin-top:-8%;font-size:min(6.4vw,10svh,7rem);white-space:nowrap}
+  .hero h1 span{display:inline}
+  .hero__dados{flex-direction:row;align-items:center}
+  .hero__dados > div{padding:2px clamp(20px,3vw,44px)}
+  .hero__dados > div + div{border-top:0;border-image:none;border-left:2px solid var(--laranja)}
+  .hero__dados > div:last-child{text-align:left}
+}
+
+/* ---------- 2. Dores + para quem ---------- */
+.frases{list-style:none;border-top:1px solid var(--linha)}
+.frases li{padding:clamp(18px,2.4vw,26px) 0;border-bottom:1px solid var(--linha);
+  font:700 clamp(1.3rem,2.5vw,1.95rem)/1.25 var(--f);letter-spacing:-.015em;text-wrap:balance}
+.frases .aspa{color:var(--laranja)}
+
+/* ---------- 3. O que levas: eixo centrado (como o hero) + 4 resultados em colunas ---------- */
+.levas{text-align:center;overflow:hidden}
+.levas::before{content:"";position:absolute;left:50%;top:0;width:min(120vw,1100px);aspect-ratio:2/1;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(255,122,0,.14),transparent);pointer-events:none}
+.levas .eyebrow,.levas .intro-lista{display:block;margin-left:auto;margin-right:auto}
+.destaque{margin:20px auto 0;font:800 clamp(2.1rem,5.4vw,4.6rem)/1.04 var(--f);letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
+.levas .filete{margin:28px auto 0;width:min(50%,420px);height:3px;border-radius:3px}
+.intro-lista{margin-top:clamp(48px,6vw,80px);font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza)}
+.resultados{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr;gap:clamp(28px,3vw,40px);text-align:left}
+@media (min-width:560px){.resultados{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.resultados{grid-template-columns:repeat(4,1fr)}}
+.resultados li{padding-top:22px;border-top:2px solid var(--laranja)}
+.resultados b{display:block;font:900 clamp(2.4rem,4vw,3.4rem)/1 var(--f);color:var(--laranja);letter-spacing:-.03em}
+.resultados strong{display:block;margin-top:14px;font:800 clamp(1.1rem,1.5vw,1.25rem)/1.25 var(--f)}
+.resultados span{display:block;margin-top:8px;color:var(--cinza);font-size:.98rem;line-height:1.5}
+
+/* ---------- 4. Quem sou (palco + desporto) ---------- */
+.quem{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,80px);align-items:center}
+@media (min-width:920px){.quem{grid-template-columns:1.1fr .9fr}}
+.quem img,.desporto img{width:100%;border-radius:6px;object-fit:cover}
+.quem img{aspect-ratio:4/5}
+@media (min-width:920px){.quem img{aspect-ratio:768/930}}
+.quem h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.quem .filete{margin-top:20px;width:120px;background:var(--laranja)}
+.quem p{margin-top:20px;color:var(--cinza)}
+.quem p.forte{color:var(--branco);font-weight:500;font-size:1.05rem}
+.desporto{display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,20px);margin-top:clamp(56px,7vw,96px);align-items:center}
+.desporto img{aspect-ratio:4/5}
+.desporto blockquote{font:800 clamp(1.5rem,2.8vw,2.3rem)/1.18 var(--f);letter-spacing:-.02em;text-wrap:balance;padding-left:clamp(0px,2vw,24px)}
+.desporto blockquote::before{content:"";display:block;width:56px;height:3px;background:var(--laranja);margin-bottom:22px;border-radius:3px}
+@media (min-width:700px){.desporto{grid-template-columns:1fr 1fr}.desporto blockquote{grid-column:1/-1;order:-1;max-width:26ch}}
+@media (min-width:1080px){.desporto{grid-template-columns:1fr 1fr 1.15fr}.desporto blockquote{grid-column:auto;order:0}}
+
+
+/* ---------- 7. Inscrição ---------- */
+.inscricao{overflow:hidden}
+.inscricao .brilho{-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)}
+.inscricao .brilho::before{background:radial-gradient(closest-side,rgba(255,122,0,.3),rgba(224,90,0,.1) 55%,transparent)}
+.inscricao .brilho::after{background:radial-gradient(closest-side,rgba(255,122,0,.3),rgba(224,90,0,.1) 55%,transparent)}
+.inscricao h2.titulo-evento{text-transform:uppercase;font-size:clamp(2.4rem,7.4vw,5.6rem);max-width:none}
+.inscricao h2{font-weight:900;font-size:clamp(2.6rem,9vw,6rem);line-height:.98;letter-spacing:-.03em}
+.inscricao .limitados{margin-top:16px;font-weight:600;color:var(--cinza)}
+.insc-grelha{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,64px);margin-top:clamp(40px,6vw,64px);align-items:start}
+@media (min-width:900px){.insc-grelha{grid-template-columns:.9fr 1.1fr}}
+.dados{border-top:1px solid var(--linha)}
+.dados div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.dados dt{font:800 .74rem/1.4 var(--f);letter-spacing:.22em;color:var(--laranja)}
+.dados dd{font-weight:600;font-size:1.05rem;line-height:1.45}
+.acoes{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.acoes .link{font-weight:600;color:var(--cinza);text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0 2px;transition:color .25s}
+.acoes .link:hover{color:var(--laranja)}
+.mapa{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:4/3;background:var(--grafite)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;
+  filter:invert(.92) hue-rotate(180deg) grayscale(.75) contrast(.9) brightness(.95)}
+
+/* ---------- 8. Perguntas: cartões em 2 colunas (formato próprio) ---------- */
+.faq-cab{text-align:center;margin-bottom:clamp(36px,5vw,60px)}
+.faq-cab .eyebrow{display:block}
+.faq-titulo{margin:16px auto 0;font-size:clamp(2rem,4vw,3.2rem);max-width:none}
+.faq{display:grid;grid-template-columns:1fr;gap:14px;align-items:start;max-width:1040px;margin:0 auto}
+@media (min-width:820px){.faq{grid-template-columns:1fr 1fr;gap:16px}}
+.faq details{background:#1B1B1B;border:1px solid var(--linha);border-radius:12px;transition:border-color .3s,background .3s}
+.faq details:hover{border-color:rgba(255,122,0,.45)}
+.faq details[open]{border-color:var(--laranja);background:#1E1A16}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 22px;cursor:pointer;list-style:none;
+  font:700 clamp(1.02rem,1.4vw,1.15rem)/1.35 var(--f)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(var(--preto),var(--preto)) center/14px 2px no-repeat,linear-gradient(var(--preto),var(--preto)) center/2px 14px no-repeat,var(--laranja);
+  transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 22px 22px;color:var(--cinza);max-width:none}
+.faq-wa{display:inline-block;margin-top:10px;color:var(--laranja);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+.faq-cab .eyebrow{margin-left:auto;margin-right:auto}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:var(--preto);border-top:1px solid var(--linha);padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:.9rem;color:var(--cinza)}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.rodape a{color:var(--branco);text-decoration:none;border-bottom:1px solid var(--laranja)}
+.rodape .wrap{align-items:center}
+.rodape__marca{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.rodape a.social{display:inline-flex;align-items:center;gap:8px;border-bottom:0;color:var(--branco);transition:color .25s}
+.rodape a.social svg{width:22px;height:22px;color:var(--laranja)}
+.rodape a.social:hover{color:var(--laranja)}
+.rodape a.cado{font:inherit;letter-spacing:inherit;color:var(--laranja);border-bottom:0;transition:color .25s}
+.rodape a.cado:hover{color:var(--branco)}
+.rodape small{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A}
+@media (max-width:860px){.rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+
+/* ---------- Botão fixo no telemóvel ---------- */
+.cta-fixo{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:none;
+  transform:translateY(160%);transition:transform .45s var(--ease)}
+.cta-fixo .btn{width:100%;box-shadow:0 18px 40px -12px rgba(0,0,0,.8)}
+.cta-fixo.on{transform:none}
+@media (max-width:860px){.cta-fixo{display:block}}
+
+/* ---------- Fade suave ao entrar ---------- */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* ============================================================
+   MOVIMENTO (referências: páginas de evento premiadas Awwwards)
+   - títulos letra a letra por trás de máscara
+   - frases a entrar de lados alternados
+   - fotos reveladas em cortina
+   - linhas laranja que se desenham
+   - letras que reagem ao rato · botões magnéticos
+   ============================================================ */
+.progresso{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:var(--laranja);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* texto dividido: palavras com máscara, letras sobem */
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin-bottom:-.12em}
+.sp .l{display:inline-block;will-change:transform}
+.js .sp .l{transform:translateY(110%);transition:transform .95s cubic-bezier(.2,.9,.2,1) var(--d,0ms),color .3s}
+.js .sp.in .l{transform:none}
+.js .sp.rv{opacity:1;transform:none}
+/* variante "lados": cada letra vem de um lado */
+.sp-lados .w{overflow:visible}
+.js .sp-lados .l{opacity:0;transform:translateX(var(--x,0)) ;filter:blur(6px);transition:transform 1.1s cubic-bezier(.2,.9,.2,1) var(--d,0ms),opacity .9s var(--d,0ms),filter .9s var(--d,0ms),color .3s}
+.js .sp-lados.in .l{opacity:1;transform:none;filter:none}
+/* depois de entrar: as letras reagem ao rato (só em computador) */
+@media (hover:hover){
+  .sp.feito .l{transition:transform .45s cubic-bezier(.2,.9,.2,1),color .3s}
+  h1.sp.feito .l:hover,.titulo-evento.sp.feito .l:hover{transform:translateY(-.12em);color:var(--laranja)}
+  h1.sp.feito .laranja .l:hover,.titulo-evento.sp.feito .laranja .l:hover{color:var(--branco)}
+}
+
+/* frases da dor: entram alternadas da esquerda e da direita */
+.js .frases li.rv:nth-child(odd){transform:translateX(-64px)}
+.js .frases li.rv:nth-child(even){transform:translateX(64px)}
+.js .frases li.rv{transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.js .frases li.rv.in{transform:none}
+@media (hover:hover){.js .frases li.rv{transition:opacity .9s var(--ease),transform 1.1s var(--ease),translate .4s var(--ease)}.frases li:hover{translate:14px 0}}
+
+/* fotos: cortina de baixo para cima + zoom a assentar */
+.js img.rv.revela{opacity:1;clip-path:inset(100% 0 0 0);transform:scale(1.12);
+  transition:clip-path 1.25s cubic-bezier(.77,0,.18,1) calc(var(--i,0) * 120ms),transform 1.8s var(--ease) calc(var(--i,0) * 120ms)}
+.js img.rv.revela.in{clip-path:inset(0 0 0 0);transform:none}
+
+/* linhas laranja desenham-se */
+.js hr.filete.rv{opacity:1;transform:scaleX(0);transition:transform 1.1s var(--ease) .25s}
+.js .quem hr.filete.rv{transform-origin:left}
+.js hr.filete.rv.in{transform:none}
+
+/* resultados: a linha de cima desenha-se e o número sobe */
+.resultados li{border-top:0;background:linear-gradient(var(--laranja),var(--laranja)) left top/0 2px no-repeat;transition:background-size 1s var(--ease) calc(var(--i,0) * 120ms + .1s),opacity .8s var(--ease),transform .8s var(--ease)}
+.resultados li.in{background-size:100% 2px}
+.resultados b{overflow:hidden}
+@media (hover:hover){.resultados li{transition:background-size 1s var(--ease),transform .4s var(--ease),opacity .8s}.resultados li:hover{transform:translateY(-6px)}}
+
+/* perguntas: cartão levanta ligeiramente */
+@media (hover:hover){.faq details{transition:border-color .3s,background .3s,transform .35s var(--ease)}.faq details:hover{transform:translateY(-3px)}}
+
+/* botões magnéticos */
+.btn{will-change:transform}
+.btn.mag{transition:background-size .4s var(--ease),transform .25s cubic-bezier(.2,.9,.2,1)}
+
+/* bandeira e ponte: paralaxe suave no scroll */
+.hero__lado{will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+  .js .sp .l,.js .sp-lados .l{transform:none!important;opacity:1!important;filter:none!important}
+  .js img.rv.revela{clip-path:none;transform:none}
+  .js hr.filete.rv{transform:none}
+  .resultados li{background-size:100% 2px}
+  .progresso{display:none}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="topo__nome" href="#">Whelisson Santos</a>
+    <a class="btn" data-compra href="#inscricao">Quero o meu lugar</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- 1. TOPO -->
+  <section class="hero" id="hero">
+    <div class="progresso" id="progresso" aria-hidden="true"></div>
+    <span class="hero__lado hero__lado--e" aria-hidden="true"></span>
+    <span class="hero__lado hero__lado--d" aria-hidden="true"></span>
+    <span class="hero__arco hero__arco--e" aria-hidden="true"></span>
+    <span class="hero__arco hero__arco--d" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="hero__figura rv">
+        <img src="../assets/img/hero.webp" alt="Whelisson Santos, de fato cinza e braços cruzados" width="1023" height="1300" fetchpriority="high">
+      </div>
+      <h1 class="rv" style="--i:1" data-split><span>Saber</span> <span class="laranja">Não basta</span></h1>
+      <hr class="filete rv" style="--i:2">
+      <p class="hero__sub rv" style="--i:2">Tu sabes o que tens de fazer para crescer. Neste dia descobres porque não fazes, e como mudar isso antes de 2027.</p>
+      <p class="hero__com cinza rv" style="--i:3">Com Whelisson Santos, ex-atleta profissional e especialista em alta performance.</p>
+      <div class="hero__dados rv" style="--i:3">
+        <div>5 de dezembro</div>
+        <div>das 14:00 às 18:00</div>
+        <div>Orbit, Linda Velha<small>Largo da Lagoa 15, Lisboa, Portugal</small></div>
+      </div>
+      <a class="btn rv" style="--i:4" data-compra href="#inscricao">Quero o meu lugar</a>
+    </div>
+  </section>
+
+  <!-- 2. DORES + PARA QUEM -->
+  <section class="sec sec--grafite">
+    <div class="wrap duas">
+      <div class="fixa">
+        <p class="eyebrow rv">Deixa estas frases à porta</p>
+        <h2 class="rv" data-split>Se uma destas frases é tua, <span class="laranja">esta tarde foi pensada para ti.</span></h2>
+        <p class="sub rv">Para empresários, autónomos, vendedores e profissionais liberais, e para quem não aguenta mais viver uma vida sem resultados.</p>
+      </div>
+      <ul class="frases">
+        <li class="rv"><span class="aspa">“</span>Amanhã começo.<span class="aspa">”</span></li>
+        <li class="rv" style="--i:1"><span class="aspa">“</span>Ainda não estou pronto.<span class="aspa">”</span></li>
+        <li class="rv" style="--i:2"><span class="aspa">“</span>Este mês foi fraco, o próximo é que vai ser.<span class="aspa">”</span></li>
+        <li class="rv" style="--i:3"><span class="aspa">“</span>Tenho de pensar melhor antes de avançar.<span class="aspa">”</span></li>
+        <li class="rv" style="--i:4"><span class="aspa">“</span>Os outros têm menos capacidade e estão a crescer mais do que eu.<span class="aspa">”</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. O QUE LEVAS DAQUI (só resultados; a experiência é surpresa) -->
+  <section class="sec levas">
+    <div class="wrap">
+      <p class="eyebrow rv">O que levas daqui</p>
+      <p class="destaque rv" data-split>Saber, toda a gente sabe, <span class="laranja">mas fazer é emocional.</span></p>
+      <hr class="filete rv">
+      <p class="intro-lista rv">Em 4 horas vais</p>
+      <ol class="resultados">
+        <li class="rv"><b>01</b><strong>Reconhecer os padrões</strong><span>que te fazem começar, parar e adiar.</span></li>
+        <li class="rv" style="--i:1"><b>02</b><strong>Dominar o teu estado</strong><span>porque as tuas decisões dependem da energia em que as tomas.</span></li>
+        <li class="rv" style="--i:2"><b>03</b><strong>Entender o poder da tua identidade</strong><span>porque agimos de acordo com quem acreditamos ser.</span></li>
+        <li class="rv" style="--i:3"><b>04</b><strong>Sair mais confiante</strong><span>e com as decisões que andas a adiar tomadas.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. QUEM TE CONDUZ (palco + desporto) -->
+  <section class="sec sec--grafite">
+    <div class="wrap">
+      <div class="quem">
+        <img class="rv revela" src="../assets/img/palco.webp" alt="Whelisson Santos em palco perante um auditório cheio" width="768" height="930" decoding="async">
+        <div>
+          <p class="eyebrow rv">Quem te conduz</p>
+          <h2 class="rv" data-split>Whelisson Santos</h2>
+          <hr class="filete rv">
+          <p class="forte rv">Ex-atleta profissional de andebol, vice-campeão brasileiro e multicampeão no Rio de Janeiro, jogou em mais de 10 estados do Brasil. Hoje é especialista em alta performance e meio maratonista.</p>
+          <p class="rv">Tinha energia para começar tudo e dificuldade em terminar, até aprender a governar isso. Hoje ajudo empresários e profissionais que vivem do próprio resultado a fazer o mesmo.</p>
+        </div>
+      </div>
+      <div class="desporto">
+        <img class="rv revela" src="../assets/img/andebol.webp" alt="Whelisson em jogo de andebol, com a bola, camisola azul n.º 2" width="960" height="960" style="object-position:32% 50%" decoding="async">
+        <img class="rv revela" style="--i:1;object-position:50% 0%" src="../assets/img/corrida.webp" alt="Whelisson de braços abertos na meia maratona" width="1333" height="2000" decoding="async">
+        <blockquote class="rv" style="--i:2" data-split>No desporto aprendi cedo o que muitos empresários descobrem tarde: <span class="laranja">o resultado é de quem repete por tempo suficiente.</span></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INSCRIÇÃO -->
+  <section class="sec inscricao" id="inscricao">
+    <div class="brilho" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Inscrição</p>
+      <h2 class="rv titulo-evento" data-split="lados">Saber <span class="laranja">não basta</span></h2>
+      <p class="limitados rv">Lugares limitados.</p>
+      <div class="insc-grelha">
+        <div>
+          <dl class="dados rv">
+            <div><dt>DATA</dt><dd>5 de dezembro</dd></div>
+            <div><dt>HORA</dt><dd>das 14:00 às 18:00</dd></div>
+            <div><dt>LOCAL</dt><dd>Orbit, Linda Velha<br><span class="cinza" style="font-weight:500">Largo da Lagoa 15, Lisboa, Portugal</span></dd></div>
+          </dl>
+          <div class="acoes rv">
+            <a class="btn btn--largo" data-compra href="#inscricao">Garantir o meu lugar</a>
+            <a class="link" data-wa href="#">Tenho uma dúvida</a>
+          </div>
+        </div>
+        <div class="mapa rv">
+          <iframe title="Mapa: Orbit, Largo da Lagoa 15, Linda-a-Velha" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Largo%20da%20Lagoa%2015%2C%202795-070%20Linda-a-Velha%2C%20Portugal&z=16&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PERGUNTAS FREQUENTES -->
+  <section class="sec sec--grafite" id="perguntas">
+    <div class="wrap">
+      <div class="faq-cab">
+        <p class="eyebrow rv">Antes de decidires</p>
+        <h2 class="faq-titulo rv" data-split>Perguntas frequentes</h2>
+      </div>
+      <div class="faq rv">
+        <details><summary>Para quem é esta tarde?</summary><p>É para quem vive do próprio resultado, como empresários, autónomos, vendedores e profissionais liberais, e para quem não aguenta mais viver uma vida sem resultados. Não precisas de ter empresa.</p></details>
+        <details><summary>O que levo para casa no fim?</summary><p>Sais a reconhecer os padrões que te travam, mais confiante e com as decisões que andavas a adiar tomadas.</p></details>
+        <details><summary>Quanto tempo dura?</summary><p>São 4 horas, das 14:00 às 18:00.</p></details>
+        <details><summary>Onde é exatamente?</summary><p>No Orbit, no Largo da Lagoa 15, em Linda-a-Velha. Tens o mapa logo acima, na secção de inscrição.</p></details>
+        <details><summary>Como garanto o meu lugar?</summary><p>Carregas em "Garantir o meu lugar" e fazes a inscrição. Os lugares são limitados, por isso não deixes para a última hora.</p></details>
+        <details><summary>Tenho outra dúvida, com quem falo?</summary><p>Fala comigo diretamente pelo WhatsApp. <a class="faq-wa" data-wa href="#">Enviar mensagem</a></p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape">
+  <div class="wrap">
+    <div class="rodape__marca"><span>Whelisson Santos</span><a class="social" href="https://www.instagram.com/whelissonsantos/" target="_blank" rel="noopener" aria-label="Instagram @whelissonsantos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>@whelissonsantos</span></a><a class="social" href="https://www.youtube.com/@WhelissonSantos" target="_blank" rel="noopener" aria-label="Canal do YouTube Whelisson Santos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.9 3.1-5.9 3.1z"/></svg><span>YouTube</span></a></div>
+    <small>Design e desenvolvimento: <a class="cado" href="https://www.instagram.com/ogrupocado/" target="_blank" rel="noopener">Grupo Cado</a></small>
+  </div>
+</footer>
+
+<div class="cta-fixo" id="ctaFixo"><a class="btn" data-compra href="#inscricao">Garantir o meu lugar</a></div>
+
+<script>
+/* ===== DADOS: tudo o que muda fica aqui ===== */
+const DADOS = {
+  compra:   'https://buy.stripe.com/28EdR90xfgZ491RckC38400',
+  whatsapp: '351933345075',
+  mensagemWhatsapp: 'Olá! Tenho uma dúvida sobre o evento Saber Não Basta.'
+};
+
+document.documentElement.classList.add('js');
+
+/* Todos os botões de compra usam o mesmo link */
+if (DADOS.compra) document.querySelectorAll('[data-compra]').forEach(a => {
+  a.href = DADOS.compra; a.target = '_blank'; a.rel = 'noopener';
+});
+
+/* WhatsApp */
+document.querySelectorAll('[data-wa]').forEach(a => {
+  if (!DADOS.whatsapp) { a.hidden = true; return; }
+  a.href = `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(DADOS.mensagemWhatsapp)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+/* Topo: ganha fundo após 24px */
+const topo = document.getElementById('topo');
+const onScroll = () => topo.classList.toggle('rolado', scrollY > 24);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* Fade suave ao entrar */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* Botão fixo no telemóvel: aparece depois do topo, esconde-se na inscrição e no rodapé */
+const cta = document.getElementById('ctaFixo');
+let passouHero = false; const vis = new Set();
+const upd = () => cta.classList.toggle('on', passouHero && vis.size === 0);
+new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; upd(); }, {threshold:.15}).observe(document.getElementById('hero'));
+const ioFim = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); upd(); });
+['inscricao','rodape'].forEach(id => ioFim.observe(document.getElementById(id)));
+
+/* ===== MOVIMENTO ===== */
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const temRato = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* 1. dividir títulos em palavras e letras (o leitor de ecrã lê o texto original) */
+document.querySelectorAll('[data-split]').forEach(el => {
+  const lados = el.dataset.split === 'lados';
+  el.classList.add('sp'); if (lados) el.classList.add('sp-lados');
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g,' ').trim());
+  let n = 0;
+  const parte = no => {
+    [...no.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden','true');
+          [...t].forEach(ch => {
+            const l = document.createElement('span'); l.className = 'l'; l.textContent = ch;
+            l.style.setProperty('--d', (n * (lados ? 110 : 80)) + 'ms');
+            if (lados) l.style.setProperty('--x', (n % 2 ? 1 : -1) * 70 + 'px');
+            w.appendChild(l);
+          });
+          n++;
+          frag.appendChild(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) parte(c);
+    });
+  };
+  parte(el);
+  /* depois da entrada, liberta as letras para reagirem ao rato */
+  const total = n * (lados ? 110 : 80) + 1200;
+  new MutationObserver((m, o) => { if (el.classList.contains('in')) { setTimeout(() => el.classList.add('feito'), total); o.disconnect(); } })
+    .observe(el, {attributes:true, attributeFilter:['class']});
+});
+
+/* fotos em cortina: o recorte esconde-as do IntersectionObserver, por isso observa-se o bloco-pai */
+const ioFoto = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.querySelectorAll('.revela').forEach(i => i.classList.add('in')); ioFoto.unobserve(e.target); }
+}), {threshold:.08});
+new Set([...document.querySelectorAll('.revela')].map(i => i.parentElement)).forEach(p => ioFoto.observe(p));
+
+/* 2. barra de progresso + paralaxe da bandeira e da ponte */
+const barra = document.getElementById('progresso');
+const lados = document.querySelectorAll('.hero__lado');
+let pedido = false;
+const anima = () => {
+  pedido = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  barra.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  if (!calmo && scrollY < innerHeight * 1.2) lados.forEach((l, i) => l.style.transform = `translateY(${scrollY * (i ? .22 : .16)}px)`);
+};
+addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(anima); } }, {passive:true});
+anima();
+
+/* 3. botões magnéticos (só com rato) */
+if (temRato && !calmo) document.querySelectorAll('.btn').forEach(b => {
+  if (b.closest('.cta-fixo')) return;
+  b.classList.add('mag');
+  b.addEventListener('pointermove', e => {
+    const r = b.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * .28, y = (e.clientY - r.top - r.height / 2) * .38;
+    b.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+</script>
+</body>
+</html>
