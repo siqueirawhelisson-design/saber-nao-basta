@@ -6,32 +6,17 @@ const DADOS = {
   stripeSemestral: 'https://buy.stripe.com/8x27sL6VD4cia5V4Sa38405'
 };
 
-const PLANOS = {
-  mensal:    {preco:'24,90 €', periodo:'/ mês',     poupa:'',                                                  link:() => DADOS.stripe},
-  semestral: {preco:'124,50 €', periodo:'/ 6 meses', poupa:'Fica a 20,75 € por mês. Em vez de 149,40 €, poupas 24,90 €.', link:() => DADOS.stripeSemestral}
-};
-
 /* Todos os botões de pagamento abrem na mesma janela, para o redirecionamento da Stripe funcionar */
-const bilheteBtn = document.querySelector('[data-stripe-bilhete]');
-document.querySelectorAll('[data-stripe]').forEach(a => { a.href = DADOS.stripe; });
-if (bilheteBtn) bilheteBtn.href = DADOS.stripe;
+document.querySelectorAll('[data-stripe], [data-stripe-mensal]').forEach(a => { a.href = DADOS.stripe; });
 
-/* Com dois planos: os botões soltos levam à escolha do plano, e o bilhete troca preço e link */
-const caixaPlanos = document.querySelector('[data-planos]');
-if (DADOS.stripeSemestral && caixaPlanos && bilheteBtn){
+const cartaoSemestral = document.querySelector('[data-plano-semestral]');
+if (DADOS.stripeSemestral){
+  /* Com dois planos: os botões soltos levam aos planos lado a lado */
   document.querySelectorAll('[data-stripe]').forEach(a => { a.href = '#entrar'; });
+  document.querySelectorAll('[data-stripe-semestral]').forEach(a => { a.href = DADOS.stripeSemestral; });
   const fixo = document.querySelector('#ctaFixo .btn');
   if (fixo) fixo.textContent = 'Entrar · desde 20,75 € / mês';
-  caixaPlanos.hidden = false;
-  const poupa = document.querySelector('[data-poupa]');
-  const escolhe = k => {
-    const p = PLANOS[k];
-    document.querySelector('[data-preco]').textContent = p.preco;
-    document.querySelector('[data-periodo]').textContent = p.periodo;
-    poupa.textContent = p.poupa; poupa.hidden = !p.poupa;
-    bilheteBtn.href = p.link();
-    caixaPlanos.querySelectorAll('[data-plano]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plano === k)));
-  };
-  caixaPlanos.addEventListener('click', e => { const b = e.target.closest('[data-plano]'); if (b) escolhe(b.dataset.plano); });
-  escolhe('semestral');
+} else if (cartaoSemestral){
+  cartaoSemestral.remove();
+  document.querySelector('.planos')?.classList.add('so-um');
 }

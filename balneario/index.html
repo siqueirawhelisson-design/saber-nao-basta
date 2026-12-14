@@ -1,16 +1,16 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>O Balneário · Whelisson Santos</title>
-<meta name="description" content="O Balneário: um encontro por semana, à terça às 21h no Google Meet, para quem vive do próprio resultado. Desafios em grupo. 24,90 € por mês.">
+<title>O BalneÃ¡rio Â· Whelisson Santos</title>
+<meta name="description" content="O BalneÃ¡rio: um encontro por semana, Ã  terÃ§a Ã s 21h no Google Meet, para quem vive do prÃ³prio resultado. Desafios em grupo. 24,90 â‚¬ por mÃªs.">
 <link rel="canonical" href="https://whelissonsantos.com/balneario/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://whelissonsantos.com/balneario/">
-<meta property="og:title" content="O Balneário · Whelisson Santos">
-<meta property="og:description" content="Onde a equipa se junta para crescer. Terça, 21h, no Google Meet.">
+<meta property="og:title" content="O BalneÃ¡rio Â· Whelisson Santos">
+<meta property="og:description" content="Onde a equipa se junta para crescer. TerÃ§a, 21h, no Google Meet.">
 <meta property="og:image" content="https://whelissonsantos.com/assets/img/balneario-quadrado.webp">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612141815">
 <style>
-/* Hero escuro do Balneário: o símbolo B do logo assente à direita, sem enfeites */
+/* Hero escuro do BalneÃ¡rio: o sÃ­mbolo B do logo assente Ã  direita, sem enfeites */
 .hero--escuro{background:var(--tinta);color:rgba(255,255,255,.76);align-items:center;padding-bottom:clamp(56px,8vw,96px)}
 .hero--escuro h1{color:#fff}
 .hero--escuro h1 em{color:var(--roxo-claro)}
@@ -29,31 +29,33 @@
 @media (max-width:1000px){.hero__b{width:min(46%,220px);justify-self:start;order:-1}}
 .nota-semana{margin-top:36px;color:rgba(255,255,255,.7)}
 .palco{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
-/* 01 · O problema: três colunas com filete roxo em cima (diferente da lista dos benefícios) */
+/* 01 Â· O problema: trÃªs colunas com filete roxo em cima (diferente da lista dos benefÃ­cios) */
 .dores{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}
 .dores li{padding-top:26px;border-top:2px solid var(--roxo)}
 .dores__n{display:block;margin-bottom:18px;font:600 .78rem/1 var(--f);letter-spacing:.2em;color:var(--roxo)}
 .dores p{margin-top:10px;color:var(--texto-suave)}
 @media (max-width:860px){.dores{grid-template-columns:1fr}}
-/* Escolha do plano dentro do bilhete (só aparece quando há link semestral em dados.js) */
-.planos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.planos[hidden]{display:none}
-.plano{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;background:transparent;font:600 .95rem/1.3 var(--f);color:var(--tinta);text-align:left;cursor:pointer;transition:border-color .3s,background .3s}
-.plano span{font-weight:500;font-size:.78rem;color:var(--texto-suave)}
-.plano[aria-pressed="true"]{border-color:var(--roxo);background:rgba(142,8,144,.06)}
-.plano[aria-pressed="true"] span{color:var(--roxo)}
+/* Dois planos lado a lado; o semestral em destaque (sem link semestral em dados.js, fica sÃ³ o mensal) */
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px);align-items:end;max-width:1080px}
+.planos.so-um{grid-template-columns:minmax(0,520px)}
+.planos .bilhete{max-width:none;display:flex;flex-direction:column}
+.planos .bilhete__corpo{flex:1}
+.bilhete--destaque{border:2px solid var(--roxo)}
+.bilhete__faixa{padding:12px 20px;background:var(--roxo);color:#fff;text-align:center;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .bilhete__poupa{margin-top:10px;font-size:.92rem;color:var(--texto-suave)}
+.bilhete--destaque .bilhete__poupa{color:var(--roxo);font-weight:500}
+@media (max-width:860px){.planos{grid-template-columns:1fr}.bilhete--destaque{order:-1}}
 </style>
 </head>
 <body>
-<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<a class="saltar" href="#conteudo">Saltar para o conteÃºdo</a>
 
 <header class="topo topo--claro" id="topo">
   <div class="wrap">
-    <a class="topo__logo" href="/" aria-label="Whelisson Santos, início"><strong>Whelisson Santos</strong><span>O Balneário</span></a>
+    <a class="topo__logo" href="/" aria-label="Whelisson Santos, inÃ­cio"><strong>Whelisson Santos</strong><span>O BalneÃ¡rio</span></a>
     <ul class="topo__nav">
-      <li><a href="#beneficios">Benefícios</a></li>
-      <li><a href="#para-quem">Para quem é</a></li>
+      <li><a href="#beneficios">BenefÃ­cios</a></li>
+      <li><a href="#para-quem">Para quem Ã©</a></li>
       <li><a href="#entrar">Entrar</a></li>
       <li><a href="#perguntas">Perguntas</a></li>
     </ul>
@@ -65,34 +67,34 @@
   <section class="hero hero--escuro">
     <div class="wrap split">
       <div class="hero__texto">
-        <p class="eyebrow rv">O Balneário · Whelisson Santos</p>
+        <p class="eyebrow rv">O BalneÃ¡rio Â· Whelisson Santos</p>
         <h1 class="rv" style="--i:1">Onde a equipa se junta para <em>crescer</em></h1>
-        <p class="lead rv" style="--i:2">Uma comunidade de empresários com os mesmos princípios e valores, que se junta todas as semanas para manter a energia alta durante o ano inteiro.</p>
+        <p class="lead rv" style="--i:2">Uma comunidade de empresÃ¡rios com os mesmos princÃ­pios e valores, que se junta todas as semanas para manter a energia alta durante o ano inteiro.</p>
         <div class="hero__ctas rv" style="--i:3">
-          <a class="btn" data-entrar href="#entrar">Quero entrar no Balneário <span class="seta" aria-hidden="true">→</span></a>
-          <a class="link" href="#beneficios">Ver os benefícios ↓</a>
+          <a class="btn" data-entrar href="#entrar">Quero entrar no BalneÃ¡rio <span class="seta" aria-hidden="true">â†’</span></a>
+          <a class="link" href="#beneficios">Ver os benefÃ­cios â†“</a>
         </div>
         <div class="factos rv" style="--i:4">
-          <div><strong>Terça, 21h</strong><span>hora de Portugal</span></div>
-          <div><strong>Google Meet</strong><span>até 60 minutos</span></div>
-          <div><strong>24,90 €</strong><span>por mês</span></div>
+          <div><strong>TerÃ§a, 21h</strong><span>hora de Portugal</span></div>
+          <div><strong>Google Meet</strong><span>atÃ© 60 minutos</span></div>
+          <div><strong>24,90 â‚¬</strong><span>por mÃªs</span></div>
         </div>
       </div>
-      <img class="hero__b rv" style="--i:2" src="../assets/img/balneario-b.webp" alt="Símbolo d'O Balneário" width="300" height="293">
+      <img class="hero__b rv" style="--i:2" src="../assets/img/balneario-b.webp" alt="SÃ­mbolo d'O BalneÃ¡rio" width="300" height="293">
     </div>
   </section>
 
   <section class="sec sec--nevoa" id="problema">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">01 · O problema</p>
-        <h2 class="rv">Sozinho, é difícil sair do <em>ciclo</em></h2>
-        <p class="lead rv">Começas a semana decidido, a energia cai a meio e, quando dás por ti, voltaste ao início. O que falta quase sempre é um ambiente que te mantenha em movimento.</p>
+        <p class="eyebrow rv">01 Â· O problema</p>
+        <h2 class="rv">Sozinho, Ã© difÃ­cil sair do <em>ciclo</em></h2>
+        <p class="lead rv">ComeÃ§as a semana decidido, a energia cai a meio e, quando dÃ¡s por ti, voltaste ao inÃ­cio. O que falta quase sempre Ã© um ambiente que te mantenha em movimento.</p>
       </div>
       <ol class="dores">
-        <li class="rv"><span class="dores__n">01</span><h3>Ninguém à tua volta fala a tua língua</h3><p>Quem não vive do próprio resultado não percebe a pressão de depender só de ti.</p></li>
-        <li class="rv" style="--i:1"><span class="dores__n">02</span><h3>Ninguém te cobra</h3><p>Sem alguém à espera do teu próximo passo, é fácil adiar para a semana que vem.</p></li>
-        <li class="rv" style="--i:2"><span class="dores__n">03</span><h3>Decides tudo sozinho</h3><p>As decisões importantes ficam na tua cabeça, sem ninguém com quem pensar em voz alta.</p></li>
+        <li class="rv"><span class="dores__n">01</span><h3>NinguÃ©m Ã  tua volta fala a tua lÃ­ngua</h3><p>Quem nÃ£o vive do prÃ³prio resultado nÃ£o percebe a pressÃ£o de depender sÃ³ de ti.</p></li>
+        <li class="rv" style="--i:1"><span class="dores__n">02</span><h3>NinguÃ©m te cobra</h3><p>Sem alguÃ©m Ã  espera do teu prÃ³ximo passo, Ã© fÃ¡cil adiar para a semana que vem.</p></li>
+        <li class="rv" style="--i:2"><span class="dores__n">03</span><h3>Decides tudo sozinho</h3><p>As decisÃµes importantes ficam na tua cabeÃ§a, sem ninguÃ©m com quem pensar em voz alta.</p></li>
       </ol>
     </div>
   </section>
@@ -100,19 +102,19 @@
   <section class="sec" id="beneficios">
     <div class="wrap split split--inv">
       <div>
-        <p class="eyebrow rv">02 · Porquê entrar</p>
+        <p class="eyebrow rv">02 Â· PorquÃª entrar</p>
         <h2 class="rv">O que ganhas ao fazer parte da <em>equipa</em></h2>
-        <p class="lead rv">Um lugar onde estás rodeado de pessoas que querem crescer, vão para o mesmo lado que tu e se apoiam durante o ano inteiro.</p>
-        <a class="btn rv" style="--i:3;margin-top:32px" href="#entrar">Quero fazer parte da equipa <span class="seta" aria-hidden="true">→</span></a>
+        <p class="lead rv">Um lugar onde estÃ¡s rodeado de pessoas que querem crescer, vÃ£o para o mesmo lado que tu e se apoiam durante o ano inteiro.</p>
+        <a class="btn rv" style="--i:3;margin-top:32px" href="#entrar">Quero fazer parte da equipa <span class="seta" aria-hidden="true">â†’</span></a>
       </div>
       <ol class="lista">
-        <li class="rv"><div><h3>Empresários com os mesmos princípios e valores</h3><p>Ligas-te a pessoas que vivem do próprio resultado e olham para a vida e para o trabalho como tu.</p></div></li>
-        <li class="rv" style="--i:1"><div><h3>A energia não baixa</h3><p>Um encontro todas as semanas mantém-te na alta frequência o ano inteiro, mesmo nas semanas em que sozinho irias abrandar.</p></div></li>
-        <li class="rv" style="--i:2"><div><h3>Sais de cada encontro com decisões práticas</h3><p>Nada fica só na conversa, porque cada terça termina com ações concretas para pores em prática na semana.</p></div></li>
-        <li class="rv" style="--i:3"><div><h3>Um ajuda o outro</h3><p>No grupo todos se apoiam, e cada encontro gera valor para quem lá está.</p></div></li>
-        <li class="rv" style="--i:4"><div><h3>A mesma visão de futuro</h3><p>Estás rodeado de pessoas que vão para o mesmo lugar que tu, e isso puxa-te para a frente.</p></div></li>
-        <li class="rv" style="--i:5"><div><h3>Pessoas em quem podes confiar</h3><p>Uma equipa onde podes falar abertamente sobre o que estás a viver.</p></div></li>
-        <li class="rv" style="--i:6"><div><h3>Negócios que nascem lá dentro</h3><p>Quando as pessoas se conhecem e confiam umas nas outras, podem surgir parcerias, indicações e novos negócios.</p></div></li>
+        <li class="rv"><div><h3>EmpresÃ¡rios com os mesmos princÃ­pios e valores</h3><p>Ligas-te a pessoas que vivem do prÃ³prio resultado e olham para a vida e para o trabalho como tu.</p></div></li>
+        <li class="rv" style="--i:1"><div><h3>A energia nÃ£o baixa</h3><p>Um encontro todas as semanas mantÃ©m-te na alta frequÃªncia o ano inteiro, mesmo nas semanas em que sozinho irias abrandar.</p></div></li>
+        <li class="rv" style="--i:2"><div><h3>Sais de cada encontro com decisÃµes prÃ¡ticas</h3><p>Nada fica sÃ³ na conversa, porque cada terÃ§a termina com aÃ§Ãµes concretas para pores em prÃ¡tica na semana.</p></div></li>
+        <li class="rv" style="--i:3"><div><h3>Um ajuda o outro</h3><p>No grupo todos se apoiam, e cada encontro gera valor para quem lÃ¡ estÃ¡.</p></div></li>
+        <li class="rv" style="--i:4"><div><h3>A mesma visÃ£o de futuro</h3><p>EstÃ¡s rodeado de pessoas que vÃ£o para o mesmo lugar que tu, e isso puxa-te para a frente.</p></div></li>
+        <li class="rv" style="--i:5"><div><h3>Pessoas em quem podes confiar</h3><p>Uma equipa onde podes falar abertamente sobre o que estÃ¡s a viver.</p></div></li>
+        <li class="rv" style="--i:6"><div><h3>NegÃ³cios que nascem lÃ¡ dentro</h3><p>Quando as pessoas se conhecem e confiam umas nas outras, podem surgir parcerias, indicaÃ§Ãµes e novos negÃ³cios.</p></div></li>
       </ol>
     </div>
   </section>
@@ -120,13 +122,13 @@
   <section class="sec sec--escura" id="grupo">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">03 · Entre encontros</p>
+        <p class="eyebrow rv">03 Â· Entre encontros</p>
         <h2 class="rv">A semana continua no <em>grupo</em></h2>
       </div>
       <div class="semana">
-        <div class="rv"><h3>Acompanhamento</h3><p>Não ficas sozinho entre uma terça e a outra, porque a equipa está lá todos os dias.</p></div>
-        <div class="rv" style="--i:1"><h3>Energia alta</h3><p>Um incentiva o outro, e é isso que mantém o ritmo quando a semana aperta.</p></div>
-        <div class="rv" style="--i:2"><h3>Conversas e dúvidas</h3><p>Perguntas o que precisares e tens resposta de quem já passou pelo mesmo.</p></div>
+        <div class="rv"><h3>Acompanhamento</h3><p>NÃ£o ficas sozinho entre uma terÃ§a e a outra, porque a equipa estÃ¡ lÃ¡ todos os dias.</p></div>
+        <div class="rv" style="--i:1"><h3>Energia alta</h3><p>Um incentiva o outro, e Ã© isso que mantÃ©m o ritmo quando a semana aperta.</p></div>
+        <div class="rv" style="--i:2"><h3>Conversas e dÃºvidas</h3><p>Perguntas o que precisares e tens resposta de quem jÃ¡ passou pelo mesmo.</p></div>
         <div class="rv" style="--i:3"><h3>Ideias e insights</h3><p>Partilhas o que aprendeste e levas o que os outros descobriram.</p></div>
       </div>
     </div>
@@ -135,20 +137,20 @@
   <section class="sec sec--nevoa" id="para-quem">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">04 · Para quem é</p>
+        <p class="eyebrow rv">04 Â· Para quem Ã©</p>
         <h2 class="rv">Se te reconheces aqui, tens lugar na <em>equipa</em></h2>
       </div>
       <ol class="lista">
-        <li class="rv"><p>Começas projetos e estratégias e abandona-los a meio porque surgiu algo que parecia melhor.</p></li>
+        <li class="rv"><p>ComeÃ§as projetos e estratÃ©gias e abandona-los a meio porque surgiu algo que parecia melhor.</p></li>
         <li class="rv" style="--i:1"><p>Alternas semanas de fogo com semanas paradas.</p></li>
-        <li class="rv" style="--i:2"><p>Prometes a ti próprio e não cumpres, até começares a desconfiar da tua palavra.</p></li>
-        <li class="rv" style="--i:3"><p>Ficas à espera de estar pronto para agir.</p></li>
-        <li class="rv" style="--i:4"><p>Vês pessoas com menos capacidade a avançar mais do que tu.</p></li>
-        <li class="rv" style="--i:5"><p>Trabalhas por conta própria, vendes ou empreendes, e o teu rendimento depende do teu comportamento.</p></li>
+        <li class="rv" style="--i:2"><p>Prometes a ti prÃ³prio e nÃ£o cumpres, atÃ© comeÃ§ares a desconfiar da tua palavra.</p></li>
+        <li class="rv" style="--i:3"><p>Ficas Ã  espera de estar pronto para agir.</p></li>
+        <li class="rv" style="--i:4"><p>VÃªs pessoas com menos capacidade a avanÃ§ar mais do que tu.</p></li>
+        <li class="rv" style="--i:5"><p>Trabalhas por conta prÃ³pria, vendes ou empreendes, e o teu rendimento depende do teu comportamento.</p></li>
       </ol>
       <div class="rv">
-        <p class="destaque" style="margin-top:44px">Então estás no lugar <em>certo</em></p>
-        <a class="btn" style="margin-top:24px" href="#entrar">Quero entrar na equipa <span class="seta" aria-hidden="true">→</span></a>
+        <p class="destaque" style="margin-top:44px">EntÃ£o estÃ¡s no lugar <em>certo</em></p>
+        <a class="btn" style="margin-top:24px" href="#entrar">Quero entrar na equipa <span class="seta" aria-hidden="true">â†’</span></a>
       </div>
     </div>
   </section>
@@ -156,40 +158,55 @@
   <section class="sec" id="quem">
     <div class="wrap split">
       <div>
-        <p class="eyebrow rv">05 · Quem conduz</p>
+        <p class="eyebrow rv">05 Â· Quem conduz</p>
         <h2 class="rv">Disciplina de atleta, cuidado de <em>equipa</em></h2>
-        <p class="rv">Sou o Whelisson, ex-atleta profissional de andebol e meio-maratonista. Conduzo cada encontro com a disciplina que aprendi no desporto e com a certeza de que ninguém cresce sozinho.</p>
-        <p class="citacao rv">Nunca é só sobre mim, é sobre nós</p>
+        <p class="rv">Sou o Whelisson, ex-atleta profissional de andebol e meio-maratonista. Conduzo cada encontro com a disciplina que aprendi no desporto e com a certeza de que ninguÃ©m cresce sozinho.</p>
+        <p class="citacao rv">Nunca Ã© sÃ³ sobre mim, Ã© sobre nÃ³s</p>
       </div>
       <img class="palco rv" style="--i:1" src="../assets/img/palco.webp" alt="Whelisson em palco, a falar para uma plateia" width="768" height="930" loading="lazy">
     </div>
   </section>
 
   <section class="sec sec--nevoa" id="entrar">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow rv">06 · Entrar</p>
-        <h2 class="rv">Entra hoje e começa na próxima <em>terça</em></h2>
-        <p class="lead rv">Pagas pela Stripe e logo a seguir abres a página de boas-vindas com o acesso ao grupo.</p>
+    <div class="wrap">
+      <div class="sec-cab">
+        <p class="eyebrow rv">06 Â· Entrar</p>
+        <h2 class="rv">Entra hoje e comeÃ§a na prÃ³xima <em>terÃ§a</em></h2>
+        <p class="lead rv">Pagas pela Stripe e logo a seguir abres a pÃ¡gina de boas-vindas com o acesso ao grupo.</p>
       </div>
-      <div class="bilhete rv" style="--i:1">
-        <div class="bilhete__corpo">
-          <p class="bilhete__nome">O Balneário</p>
-          <div class="planos" data-planos hidden>
-            <button type="button" class="plano" data-plano="semestral" aria-pressed="true">Semestral<span>Pagas 5 meses, ficas 6</span></button>
-            <button type="button" class="plano" data-plano="mensal" aria-pressed="false">Mensal<span>Pagas mês a mês</span></button>
+      <div class="planos">
+        <div class="bilhete rv">
+          <div class="bilhete__corpo">
+            <p class="bilhete__nome">Mensal</p>
+            <p class="bilhete__preco">24,90 â‚¬ <small>/ mÃªs</small></p>
+            <p class="bilhete__poupa">Pagas mÃªs a mÃªs.</p>
+            <ul class="inclui">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comunidade de empresÃ¡rios com os mesmos valores</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Encontro semanal Ã  terÃ§a, Ã s 21h, no Google Meet</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Desafios em grupo e acompanhamento no WhatsApp</li>
+            </ul>
           </div>
-          <p class="bilhete__preco"><span data-preco>24,90 €</span> <small data-periodo>/ mês</small></p>
-          <p class="bilhete__poupa" data-poupa hidden></p>
-          <ul class="inclui">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comunidade de empresários com os mesmos valores</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Encontro semanal à terça, às 21h, no Google Meet</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Desafios em grupo e acompanhamento no WhatsApp</li>
-          </ul>
+          <div class="bilhete__talao">
+            <a class="btn btn--linha btn--largo" data-stripe-mensal href="#">Entrar no mensal <span class="seta" aria-hidden="true">â†’</span></a>
+            <p class="micro">Pagamento seguro pela Stripe.</p>
+          </div>
         </div>
-        <div class="bilhete__talao">
-          <a class="btn btn--largo" data-stripe-bilhete href="#">Quero entrar no Balneário <span class="seta" aria-hidden="true">→</span></a>
-          <p class="micro">Pagamento seguro pela Stripe.</p>
+        <div class="bilhete bilhete--destaque rv" style="--i:1" data-plano-semestral>
+          <p class="bilhete__faixa">Mais vantajoso</p>
+          <div class="bilhete__corpo">
+            <p class="bilhete__nome">Semestral</p>
+            <p class="bilhete__preco">124,50 â‚¬ <small>/ 6 meses</small></p>
+            <p class="bilhete__poupa">Pagas 5 meses e ficas 6. Fica a 20,75 â‚¬ por mÃªs e poupas 24,90 â‚¬.</p>
+            <ul class="inclui">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comunidade de empresÃ¡rios com os mesmos valores</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Encontro semanal Ã  terÃ§a, Ã s 21h, no Google Meet</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Desafios em grupo e acompanhamento no WhatsApp</li>
+            </ul>
+          </div>
+          <div class="bilhete__talao">
+            <a class="btn btn--largo" data-stripe-semestral href="#">Entrar no semestral <span class="seta" aria-hidden="true">â†’</span></a>
+            <p class="micro">Pagamento seguro pela Stripe.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -198,24 +215,24 @@
   <section class="sec" id="perguntas">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">07 · Antes de entrar</p>
+        <p class="eyebrow rv">07 Â· Antes de entrar</p>
         <h2 class="rv">Perguntas <em>frequentes</em></h2>
       </div>
       <div class="faq">
-        <details><summary>A que horas é, se estiver no Brasil?</summary><p>O encontro é às 21h de Portugal. Em Brasília são 18h enquanto Portugal está na hora de inverno e 17h na hora de verão.</p></details>
-        <details><summary>Como entro no grupo depois de pagar?</summary><p>Assim que o pagamento termina, abres a página de boas-vindas com o link do grupo. O pedido de entrada é aprovado depois de confirmarmos o pagamento.</p></details>
-        <details><summary>Preciso de alguma preparação antes de entrar?</summary><p>Não. Entras numa terça qualquer e a equipa recebe-te a partir daí.</p></details>
-        <details><summary>Tenho outra dúvida</summary><p>Manda-me mensagem no <a class="link" href="https://wa.me/351931158262?text=Ol%C3%A1%20Whelisson%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20O%20Balne%C3%A1rio." target="_blank" rel="noopener">WhatsApp</a> e respondo-te pessoalmente.</p></details>
+        <details><summary>A que horas Ã©, se estiver no Brasil?</summary><p>O encontro Ã© Ã s 21h de Portugal. Em BrasÃ­lia sÃ£o 18h enquanto Portugal estÃ¡ na hora de inverno e 17h na hora de verÃ£o.</p></details>
+        <details><summary>Como entro no grupo depois de pagar?</summary><p>Assim que o pagamento termina, abres a pÃ¡gina de boas-vindas com o link do grupo. O pedido de entrada Ã© aprovado depois de confirmarmos o pagamento.</p></details>
+        <details><summary>Preciso de alguma preparaÃ§Ã£o antes de entrar?</summary><p>NÃ£o. Entras numa terÃ§a qualquer e a equipa recebe-te a partir daÃ­.</p></details>
+        <details><summary>Tenho outra dÃºvida</summary><p>Manda-me mensagem no <a class="link" href="https://wa.me/351931158262?text=Ol%C3%A1%20Whelisson%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20O%20Balne%C3%A1rio." target="_blank" rel="noopener">WhatsApp</a> e respondo-te pessoalmente.</p></details>
       </div>
     </div>
   </section>
 
   <section class="sec sec--escura fecho" id="fecho">
     <div class="wrap">
-      <p class="eyebrow rv">O Balneário</p>
-      <h2 class="rv">Na próxima terça há encontro, e tu vais estar lá dentro ou continuar a tentar <em>sozinho</em>?</h2>
-      <a class="btn rv" data-stripe href="#">Quero entrar no Balneário <span class="seta" aria-hidden="true">→</span></a>
-      <p class="micro rv">24,90 € por mês, pagamento pela Stripe.</p>
+      <p class="eyebrow rv">O BalneÃ¡rio</p>
+      <h2 class="rv">Na prÃ³xima terÃ§a hÃ¡ encontro, e tu vais estar lÃ¡ dentro ou continuar a tentar <em>sozinho</em>?</h2>
+      <a class="btn rv" data-stripe href="#">Quero entrar no BalneÃ¡rio <span class="seta" aria-hidden="true">â†’</span></a>
+      <p class="micro rv">24,90 â‚¬ por mÃªs, pagamento pela Stripe.</p>
     </div>
   </section>
 </main>
@@ -225,15 +242,15 @@
     <div class="rodape__grelha">
       <div class="rodape__nome">
         <strong>Whelisson Santos</strong><span>Alta Performance</span>
-        <p class="rodape__frase">Tudo começa na identidade, e o resultado é consequência</p>
+        <p class="rodape__frase">Tudo comeÃ§a na identidade, e o resultado Ã© consequÃªncia</p>
       </div>
-      <nav class="rodape__col" aria-label="Rodapé">
+      <nav class="rodape__col" aria-label="RodapÃ©">
         <p class="rodape__tit">Navegar</p>
         <ul class="rodape__links">
-          <li><a href="/">Início</a></li>
-          <li><a href="/quiz/">Teste do padrão</a></li>
-          <li><a href="/balneario/">O Balneário</a></li>
-          <li><a href="/#metodo">O método</a></li>
+          <li><a href="/">InÃ­cio</a></li>
+          <li><a href="/quiz/">Teste do padrÃ£o</a></li>
+          <li><a href="/balneario/">O BalneÃ¡rio</a></li>
+          <li><a href="/#metodo">O mÃ©todo</a></li>
         </ul>
       </nav>
       <div class="rodape__col">
@@ -244,20 +261,20 @@
           <li><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><a href="https://www.youtube.com/@WhelissonSantos" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a></li>
         </ul>
       </div>
-      <div class="rodape__lr"><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" aria-label="Livro de Reclamações">
-        <svg viewBox="0 0 250 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="32" fill="#4096dc"/><text x="7" y="40" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21">Livro</text><text x="70" y="40" fill="#4096dc" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21">de Reclamações</text></svg>
+      <div class="rodape__lr"><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" aria-label="Livro de ReclamaÃ§Ãµes">
+        <svg viewBox="0 0 250 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="32" fill="#4096dc"/><text x="7" y="40" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21">Livro</text><text x="70" y="40" fill="#4096dc" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21">de ReclamaÃ§Ãµes</text></svg>
       </a></div>
     </div>
     <div class="rodape__base">
-      <span>© <span id="ano"></span> Whelisson Santos</span>
+      <span>Â© <span id="ano"></span> Whelisson Santos</span>
       <a class="credito" href="https://www.instagram.com/ogrupocado/" target="_blank" rel="noopener">Design e desenvolvimento: <strong>Grupo Cado</strong></a>
     </div>
   </div>
 </footer>
 
-<div class="cta-fixo" id="ctaFixo"><a class="btn" data-stripe href="#">Entrar · 24,90 € / mês</a></div>
+<div class="cta-fixo" id="ctaFixo"><a class="btn" data-stripe href="#">Entrar Â· 24,90 â‚¬ / mÃªs</a></div>
 
-<script src="dados.js?v=202612141845"></script>
+<script src="dados.js?v=202612142030"></script>
 <script src="../assets/js/site.js?v=202612141815"></script>
 </body>
 </html>
