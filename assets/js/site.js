@@ -61,17 +61,7 @@ if (cta && hero){
   fim.forEach(el => el && ioFim.observe(el));
 }
 
-/* Ciclo do padrão: depois de desenhado, acende um passo de cada vez, em volta */
-const ciclo = document.querySelector('.ciclo');
-if (ciclo && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const nos = [...ciclo.querySelectorAll('.no')], rot = [...ciclo.querySelectorAll('.rotulo')];
-  let i = -1, t = null;
-  const passo = () => { i = (i + 1) % nos.length; nos.forEach((n,k) => { n.classList.toggle('ativo', k === i); rot[k].classList.toggle('ativo', k === i); }); };
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !t){ setTimeout(() => { passo(); t = setInterval(passo, 1600); }, 2600); }
-    else if (!e.isIntersecting && t){ clearInterval(t); t = null; }
-  }, {threshold:.3}).observe(ciclo);
-}
+/* Ciclo do padrão: o movimento é só CSS (um ponto percorre o anel), nada pisca */
 
 /* Experiência de scroll: um só ciclo por frame que alimenta as variáveis de cada secção */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
