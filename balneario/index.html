@@ -53,6 +53,10 @@
 .planos .bilhete__corpo{flex:1}
 .bilhete--destaque{border:2px solid var(--roxo)}
 .bilhete__faixa{max-width:none;padding:9px 20px;background:var(--roxo);color:#fff;text-align:center;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+/* Benefícios: só títulos, por isso maiores para encher a secção */
+#beneficios .lista > li{padding:clamp(30px,3.4vw,44px) 0;align-items:baseline}
+#beneficios .lista > li::before{font-size:clamp(1.3rem,1.8vw,1.7rem)}
+#beneficios .lista h3{font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.25;letter-spacing:-.01em}
 .bilhete__poupa{margin-top:10px;font-size:.92rem;color:var(--texto-suave)}
 .bilhete--destaque .bilhete__poupa{color:var(--roxo);font-weight:500}
 @media (max-width:860px){.planos{grid-template-columns:1fr}.bilhete--destaque{order:-1}}
