@@ -29,6 +29,14 @@
 @media (max-width:1000px){.hero__b{width:min(46%,220px);justify-self:start;order:-1}}
 .nota-semana{margin-top:36px;color:rgba(255,255,255,.7)}
 .palco{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+/* Escolha do plano dentro do bilhete (só aparece quando há link semestral em dados.js) */
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.planos[hidden]{display:none}
+.plano{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;background:transparent;font:600 .95rem/1.3 var(--f);color:var(--tinta);text-align:left;cursor:pointer;transition:border-color .3s,background .3s}
+.plano span{font-weight:500;font-size:.78rem;color:var(--texto-suave)}
+.plano[aria-pressed="true"]{border-color:var(--roxo);background:rgba(142,8,144,.06)}
+.plano[aria-pressed="true"] span{color:var(--roxo)}
+.bilhete__poupa{margin-top:10px;font-size:.92rem;color:var(--texto-suave)}
 </style>
 </head>
 <body>
@@ -89,6 +97,7 @@
         <p class="eyebrow rv">02 · Porquê entrar</p>
         <h2 class="rv">O que ganhas ao fazer parte da <em>equipa</em></h2>
         <p class="lead rv">Um lugar onde estás rodeado de pessoas que querem crescer, vão para o mesmo lado que tu e se apoiam durante o ano inteiro.</p>
+        <a class="btn rv" style="--i:3;margin-top:32px" href="#entrar">Quero fazer parte da equipa <span class="seta" aria-hidden="true">→</span></a>
       </div>
       <ol class="lista">
         <li class="rv"><div><h3>Empresários com os mesmos princípios e valores</h3><p>Ligas-te a pessoas que vivem do próprio resultado e olham para a vida e para o trabalho como tu.</p></div></li>
@@ -131,6 +140,10 @@
         <li class="rv" style="--i:4"><p>Vês pessoas com menos capacidade a avançar mais do que tu.</p></li>
         <li class="rv" style="--i:5"><p>Trabalhas por conta própria, vendes ou empreendes, e o teu rendimento depende do teu comportamento.</p></li>
       </ol>
+      <div class="rv">
+        <p class="destaque" style="margin-top:44px">Então estás no lugar <em>certo</em></p>
+        <a class="btn" style="margin-top:24px" href="#entrar">Quero entrar na equipa <span class="seta" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -151,12 +164,17 @@
       <div>
         <p class="eyebrow rv">06 · Entrar</p>
         <h2 class="rv">Entra hoje e começa na próxima <em>terça</em></h2>
-        <p class="lead rv">O pagamento é mensal e feito pela Stripe. Logo a seguir abres a página de boas-vindas com o acesso ao grupo.</p>
+        <p class="lead rv">Pagas pela Stripe e logo a seguir abres a página de boas-vindas com o acesso ao grupo.</p>
       </div>
       <div class="bilhete rv" style="--i:1">
         <div class="bilhete__corpo">
           <p class="bilhete__nome">O Balneário</p>
-          <p class="bilhete__preco">24,90 € <small>/ mês</small></p>
+          <div class="planos" data-planos hidden>
+            <button type="button" class="plano" data-plano="semestral" aria-pressed="true">Semestral<span>Pagas 4 meses, ficas 6</span></button>
+            <button type="button" class="plano" data-plano="mensal" aria-pressed="false">Mensal<span>Pagas mês a mês</span></button>
+          </div>
+          <p class="bilhete__preco"><span data-preco>24,90 €</span> <small data-periodo>/ mês</small></p>
+          <p class="bilhete__poupa" data-poupa hidden></p>
           <ul class="inclui">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comunidade de empresários com os mesmos valores</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Encontro semanal à terça, às 21h, no Google Meet</li>
@@ -164,7 +182,7 @@
           </ul>
         </div>
         <div class="bilhete__talao">
-          <a class="btn btn--largo" data-stripe href="#">Quero entrar no Balneário <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn btn--largo" data-stripe-bilhete href="#">Quero entrar no Balneário <span class="seta" aria-hidden="true">→</span></a>
           <p class="micro">Pagamento seguro pela Stripe.</p>
         </div>
       </div>
@@ -233,7 +251,7 @@
 
 <div class="cta-fixo" id="ctaFixo"><a class="btn" data-stripe href="#">Entrar · 24,90 € / mês</a></div>
 
-<script src="dados.js?v=202612141815"></script>
+<script src="dados.js?v=202612141900"></script>
 <script src="../assets/js/site.js?v=202612141815"></script>
 </body>
 </html>
