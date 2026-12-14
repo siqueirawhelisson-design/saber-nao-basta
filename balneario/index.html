@@ -29,6 +29,12 @@
 @media (max-width:1000px){.hero__b{width:min(46%,220px);justify-self:start;order:-1}}
 .nota-semana{margin-top:36px;color:rgba(255,255,255,.7)}
 .palco{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+/* 01 · O problema: três colunas com filete roxo em cima (diferente da lista dos benefícios) */
+.dores{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}
+.dores li{padding-top:26px;border-top:2px solid var(--roxo)}
+.dores__n{display:block;margin-bottom:18px;font:600 .78rem/1 var(--f);letter-spacing:.2em;color:var(--roxo)}
+.dores p{margin-top:10px;color:var(--texto-suave)}
+@media (max-width:860px){.dores{grid-template-columns:1fr}}
 /* Escolha do plano dentro do bilhete (só aparece quando há link semestral em dados.js) */
 .planos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .planos[hidden]{display:none}
@@ -77,16 +83,16 @@
   </section>
 
   <section class="sec sec--nevoa" id="problema">
-    <div class="wrap split split--inv">
-      <div>
+    <div class="wrap">
+      <div class="sec-cab">
         <p class="eyebrow rv">01 · O problema</p>
         <h2 class="rv">Sozinho, é difícil sair do <em>ciclo</em></h2>
         <p class="lead rv">Começas a semana decidido, a energia cai a meio e, quando dás por ti, voltaste ao início. O que falta quase sempre é um ambiente que te mantenha em movimento.</p>
       </div>
-      <ol class="lista">
-        <li class="rv"><div><h3>Ninguém à tua volta fala a tua língua</h3><p>Quem não vive do próprio resultado não percebe a pressão de depender só de ti.</p></div></li>
-        <li class="rv" style="--i:1"><div><h3>Ninguém te cobra</h3><p>Sem alguém à espera do teu próximo passo, é fácil adiar para a semana que vem.</p></div></li>
-        <li class="rv" style="--i:2"><div><h3>Decides tudo sozinho</h3><p>As decisões importantes ficam na tua cabeça, sem ninguém com quem pensar em voz alta.</p></div></li>
+      <ol class="dores">
+        <li class="rv"><span class="dores__n">01</span><h3>Ninguém à tua volta fala a tua língua</h3><p>Quem não vive do próprio resultado não percebe a pressão de depender só de ti.</p></li>
+        <li class="rv" style="--i:1"><span class="dores__n">02</span><h3>Ninguém te cobra</h3><p>Sem alguém à espera do teu próximo passo, é fácil adiar para a semana que vem.</p></li>
+        <li class="rv" style="--i:2"><span class="dores__n">03</span><h3>Decides tudo sozinho</h3><p>As decisões importantes ficam na tua cabeça, sem ninguém com quem pensar em voz alta.</p></li>
       </ol>
     </div>
   </section>
