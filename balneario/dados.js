@@ -3,7 +3,7 @@ const DADOS = {
   // Payment Link da Stripe (24,90 €/mês). Na Stripe, "Após o pagamento" → redirecionar para a página de boas-vindas.
   stripe: 'https://buy.stripe.com/bJe00j93L9wCgujgAS38404',
   // Payment Link semestral (124,50 € a cada 6 meses). Vazio = a página mostra só o mensal.
-  stripeSemestral: ''
+  stripeSemestral: 'https://buy.stripe.com/8x27sL6VD4cia5V4Sa38405'
 };
 
 const PLANOS = {
