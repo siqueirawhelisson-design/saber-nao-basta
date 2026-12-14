@@ -320,10 +320,10 @@ p + p{margin-top:16px}
 .ciclo{position:relative;width:min(100%,680px);aspect-ratio:680/520;justify-self:center}
 .ciclo__anel{position:absolute;left:23.5%;top:15.4%;width:53%;height:69.2%;transform:rotate(-90deg);overflow:visible}
 .ciclo__base{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1}
-.ciclo__traco{fill:none;stroke:rgba(210,90,224,.55);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1194;stroke-dashoffset:1194;transition:stroke-dashoffset 2.4s var(--ease) .2s}
+.ciclo__traco{fill:none;stroke:rgba(210,90,224,.55);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1194;stroke-dashoffset:1194;transition:stroke-dashoffset 2.4s linear .3s} /* linear: chega a cada nó ao mesmo tempo que ele aparece (.3/.9/1.5/2.1s) */
 .ciclo.in .ciclo__traco{stroke-dashoffset:0}
 /* um só ponto percorre o anel devagar: mostra o ciclo sem nada a piscar */
-.ciclo__ponto{fill:var(--roxo-claro);transform-origin:200px 200px;opacity:0;transition:opacity .8s 2.6s;animation:orbita 16s linear infinite}
+.ciclo__ponto{fill:var(--roxo-claro);transform-origin:200px 200px;opacity:0;transition:opacity .8s 2.8s;animation:orbita 16s linear infinite}
 .ciclo.in .ciclo__ponto{opacity:1}
 @keyframes orbita{to{transform:rotate(360deg)}}
 .ciclo__centro{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);text-align:center}
