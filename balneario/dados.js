@@ -2,13 +2,13 @@
 const DADOS = {
   // Payment Link da Stripe (24,90 €/mês). Na Stripe, "Após o pagamento" → redirecionar para a página de boas-vindas.
   stripe: 'https://buy.stripe.com/bJe00j93L9wCgujgAS38404',
-  // Payment Link semestral (99,60 € a cada 6 meses). Vazio = a página mostra só o mensal.
+  // Payment Link semestral (124,50 € a cada 6 meses). Vazio = a página mostra só o mensal.
   stripeSemestral: ''
 };
 
 const PLANOS = {
   mensal:    {preco:'24,90 €', periodo:'/ mês',     poupa:'',                                                  link:() => DADOS.stripe},
-  semestral: {preco:'99,60 €', periodo:'/ 6 meses', poupa:'Fica a 16,60 € por mês. Em vez de 149,40 €, poupas 49,80 €.', link:() => DADOS.stripeSemestral}
+  semestral: {preco:'124,50 €', periodo:'/ 6 meses', poupa:'Fica a 20,75 € por mês. Em vez de 149,40 €, poupas 24,90 €.', link:() => DADOS.stripeSemestral}
 };
 
 /* Todos os botões de pagamento abrem na mesma janela, para o redirecionamento da Stripe funcionar */
@@ -21,7 +21,7 @@ const caixaPlanos = document.querySelector('[data-planos]');
 if (DADOS.stripeSemestral && caixaPlanos && bilheteBtn){
   document.querySelectorAll('[data-stripe]').forEach(a => { a.href = '#entrar'; });
   const fixo = document.querySelector('#ctaFixo .btn');
-  if (fixo) fixo.textContent = 'Entrar · desde 16,60 € / mês';
+  if (fixo) fixo.textContent = 'Entrar · desde 20,75 € / mês';
   caixaPlanos.hidden = false;
   const poupa = document.querySelector('[data-poupa]');
   const escolhe = k => {
