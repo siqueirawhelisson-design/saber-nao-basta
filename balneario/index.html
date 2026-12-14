@@ -30,11 +30,12 @@
 .nota-semana{margin-top:36px;color:rgba(255,255,255,.7)}
 .palco{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
 /* 01 · O problema: três colunas com filete roxo em cima (diferente da lista dos benefícios) */
-.dores{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px)}
+.dores{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,4vw,64px)}
 .dores li{padding-top:26px;border-top:2px solid var(--roxo)}
 .dores__n{display:block;margin-bottom:18px;font:600 .78rem/1 var(--f);letter-spacing:.2em;color:var(--roxo)}
 .dores p{margin-top:10px;color:var(--texto-suave)}
-@media (max-width:860px){.dores{grid-template-columns:1fr}}
+@media (max-width:1000px){.dores{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.dores{grid-template-columns:1fr}}
 /* Dois planos lado a lado; o semestral em destaque (sem link semestral em dados.js, fica só o mensal) */
 .planos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,28px);align-items:end;max-width:820px;margin-inline:auto}
 #entrar .sec-cab{margin-inline:auto;text-align:center}
@@ -99,13 +100,14 @@
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">01 · O problema</p>
-        <h2 class="rv">Sozinho, é difícil sair do <em>ciclo</em></h2>
-        <p class="lead rv">Começas a semana decidido, a energia cai a meio e voltas ao início.</p>
+        <h2 class="rv">Já estás cansado de começar e <em>parar</em>?</h2>
+        <p class="lead rv">Sabes o que tens de fazer, mas a energia cai a meio da semana e voltas ao início. Sozinho, é muito difícil sair deste ciclo.</p>
       </div>
       <ol class="dores">
-        <li class="rv"><span class="dores__n">01</span><h3>Ninguém à tua volta fala a tua língua</h3></li>
-        <li class="rv" style="--i:1"><span class="dores__n">02</span><h3>Ninguém te cobra</h3></li>
-        <li class="rv" style="--i:2"><span class="dores__n">03</span><h3>Decides tudo sozinho</h3></li>
+        <li class="rv"><span class="dores__n">01</span><h3>Adias o que sabes que tens de fazer</h3><p>Sabes qual é o próximo passo e mesmo assim deixas para amanhã, e amanhã volta a ser amanhã.</p></li>
+        <li class="rv" style="--i:1"><span class="dores__n">02</span><h3>Começas com tudo e paras a meio</h3><p>Arrancas cheio de energia, a semana aperta e o plano fica outra vez na gaveta.</p></li>
+        <li class="rv" style="--i:2"><span class="dores__n">03</span><h3>A confiança em ti foi-se embora</h3><p>De tanto prometer e não cumprir, já não acreditas na tua própria palavra.</p></li>
+        <li class="rv" style="--i:3"><span class="dores__n">04</span><h3>As vendas não aparecem</h3><p>Sem confiança custa-te ligar, dizer o preço e pedir o fecho, e o mês acaba abaixo do que precisavas.</p></li>
       </ol>
     </div>
   </section>
