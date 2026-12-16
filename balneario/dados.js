@@ -1,4 +1,5 @@
-/* ===== DADOS do Balneário: tudo o que muda fica aqui ===== */
+/* ===== SEM USO desde 16/12/2026: a página já não mostra preços nem leva à Stripe
+   (os botões vão para o WhatsApp). Ficam aqui os links de pagamento para referência. ===== */
 const DADOS = {
   // Payment Link da Stripe (24,90 €/mês). Na Stripe, "Após o pagamento" → redirecionar para a página de boas-vindas.
   stripe: 'https://buy.stripe.com/bJe00j93L9wCgujgAS38404',
