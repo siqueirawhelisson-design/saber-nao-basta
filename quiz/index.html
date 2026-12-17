@@ -396,20 +396,20 @@ em{font-style:normal;color:var(--roxo)}
           <h2 id="v-titulo"></h2>
           <p class="v-intro">Disseste que, nos próximos meses, querias ter</p>
           <p class="desejo" id="v-desejo"></p>
-          <p class="v-ponte">Um padrão governa-se com prática, semana a semana, e o primeiro passo é saber o que fazer com o teu. Por teres feito o teste, ganhaste uma conversa de 30 minutos para olharmos juntos para o teu resultado.</p>
+          <p class="v-ponte">Um padrão governa-se com prática, semana a semana, e é isso que fazemos n'O Balneário, o encontro de todas as terças para quem quer deixar de começar e parar.</p>
         </div>
         <div>
           <div class="oferta revela">
-            <p class="oferta-rotulo">O teu presente</p>
-            <p class="oferta-nome">Uma conversa de 30 minutos sobre o teu <em>padrão</em></p>
+            <p class="oferta-rotulo">O Balneário</p>
+            <p class="oferta-nome">19,90 € por mês, e cancelas <em>quando quiseres</em></p>
             <ul class="oferta-lista">
-              <li>Reconheces o padrão que te está a travar</li>
-              <li>Percebes porque é que começas com tudo e paras a meio</li>
-              <li>Descobres onde estás a perder tempo e energia</li>
-              <li>Sais com um plano claro do que fazer a seguir</li>
+              <li>Encontro semanal à terça, às 21h, no Google Meet</li>
+              <li>Desafios em grupo e acompanhamento no WhatsApp</li>
+              <li>Uma equipa que vai para o mesmo lugar que tu</li>
+              <li>Sem fidelização</li>
             </ul>
-            <a class="btn js-conversa" id="btnConversa" href="https://wa.me/351931158262" target="_blank" rel="noopener">Quero marcar a minha conversa <span class="seta" aria-hidden="true">→</span></a>
-            <p class="seguro">Sem custo. Carregas no botão e falamos no WhatsApp.</p>
+            <a class="btn" id="btnBalneario" href="/balneario/">Quero conhecer O Balneário <span class="seta" aria-hidden="true">→</span></a>
+            <p class="seguro">Tens uma dúvida? <a class="js-conversa" id="btnConversa" href="https://wa.me/351931158262" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Fala comigo</a>.</p>
             <p class="seguro">Ainda não é o momento? Entra no <a class="js-grupo" id="btnGrupo" href="#" target="_blank" rel="noopener" style="color:inherit;font-weight:600">grupo gratuito</a> e treina o teu padrão com a equipa.</p>
             <button class="partilhar" id="btnPartilhar" type="button">Partilhar o meu resultado</button>
             <p class="aviso-copia" id="avisoCopia" aria-live="polite"></p>
@@ -761,7 +761,7 @@ function desenhaResultado(){
 
   const link = LINK_GRUPO || ("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá Whelisson! Fiz o teste e o meu é " + P.art + ". Quero entrar no grupo gratuito da comunidade."));
   document.querySelectorAll(".js-grupo").forEach(a => a.href = link);
-  const conversa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá Whelisson! Fiz o teste e o meu é " + P.art + ". Quero marcar a conversa de 30 minutos.");
+  const conversa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá Whelisson! Fiz o teste e o meu é " + P.art + ". Tenho uma dúvida sobre O Balneário.");
   document.querySelectorAll(".js-conversa").forEach(a => a.href = conversa);
 }
 
@@ -771,7 +771,7 @@ document.querySelectorAll(".js-grupo").forEach(a => a.addEventListener("click", 
 }));
 
 document.querySelectorAll(".js-conversa").forEach(a => a.addEventListener("click", () => {
-  pixel("Contact", {content_name:"Conversa 30 min", content_category: resultado ? PERFIS[resultado.dom].nome : ""});
+  pixel("Contact", {content_name:"Dúvida Balneário", content_category: resultado ? PERFIS[resultado.dom].nome : ""});
 }));
 
 $("btnPartilhar").addEventListener("click", async () => {
